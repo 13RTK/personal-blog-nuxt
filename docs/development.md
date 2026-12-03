@@ -7,7 +7,16 @@ pnpm install      # postinstall 会执行 nuxt prepare
 pnpm dev          # 开发服务器
 pnpm build        # 产物在 dist/（cloudflare-pages preset）
 pnpm preview
+pnpm format       # oxfmt 格式化
+pnpm format:check # 只检查，不写入
 ```
+
+## 格式化（oxfmt）
+
+配置在 `.oxfmtrc.json`（由 `oxfmt --migrate=prettier` 从 `.prettierrc` 迁移而来，`printWidth` 沿用 80 以贴合既有代码）。
+
+- **不要格式化 `pnpm-workspace.yaml`**：oxfmt 会把它当作 JSON 处理，删掉注释甚至丢掉 `minimumReleaseAge`。该文件已在 `ignorePatterns` 中显式排除（`**/*.yaml` 通配对它无效）。
+- Markdown、YAML 一律排除，避免文档表格被重排。
 
 ## 部署
 

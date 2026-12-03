@@ -4,6 +4,6 @@
 
 <script setup lang="ts">
 defineProps<{
-  size?: "xl" | "lg" | "md" | "sm" | "xs";
+  size?: 'xl' | 'lg' | 'md' | 'sm' | 'xs';
 }>();
 </script>

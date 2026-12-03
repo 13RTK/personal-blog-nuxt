@@ -28,7 +28,9 @@ export function useTheme() {
 
     if (!import.meta.client) return;
 
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const prefersDark = window.matchMedia(
+      '(prefers-color-scheme: dark)',
+    ).matches;
     systemDark.value = prefersDark;
     const dark = next === 'system' ? prefersDark : next === 'dark';
 

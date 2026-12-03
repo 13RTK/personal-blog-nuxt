@@ -68,7 +68,9 @@ function onToggle(event: MouseEvent) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const startViewTransition = (
     document as Document & {
-      startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+      startViewTransition?: (callback: () => void) => {
+        finished: Promise<void>;
+      };
     }
   ).startViewTransition;
 

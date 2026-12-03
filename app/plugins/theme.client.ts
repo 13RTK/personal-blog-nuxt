@@ -8,8 +8,10 @@ export default defineNuxtPlugin(() => {
   applyMode(initial, false);
 
   // Follow the OS only while the user has not made an explicit choice.
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (mode.value !== 'system') return;
-    applyMode('system', false);
-  });
+  window
+    .matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', () => {
+      if (mode.value !== 'system') return;
+      applyMode('system', false);
+    });
 });

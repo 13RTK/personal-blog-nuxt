@@ -1,35 +1,38 @@
 <template>
-  <div ref="iconRef"
+  <div
+    ref="iconRef"
     class="flex aspect-square cursor-pointer items-center justify-center rounded-full transition-all duration-200 ease-out w-fit"
     :style="{
       width: `${iconWidth}px`,
       height: `${iconWidth}px`,
-    }" :hovered="{
+    }"
+    :hovered="{
       marginLeft: margin,
       marginRight: margin,
-    }">
+    }"
+  >
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, inject, computed } from "vue";
+import { ref, inject, computed } from 'vue';
 import {
   MOUSE_X_INJECTION_KEY,
   MOUSE_Y_INJECTION_KEY,
   MAGNIFICATION_INJECTION_KEY,
   DISTANCE_INJECTION_KEY,
   ORIENTATION_INJECTION_KEY,
-} from "./injectionKeys";
+} from './injectionKeys';
 
 const iconRef = ref<HTMLDivElement | null>(null);
 
 const mouseX = inject(MOUSE_X_INJECTION_KEY, ref(Infinity));
 const mouseY = inject(MOUSE_Y_INJECTION_KEY, ref(Infinity));
 const distance = inject(DISTANCE_INJECTION_KEY);
-const orientation = inject(ORIENTATION_INJECTION_KEY, "vertical");
+const orientation = inject(ORIENTATION_INJECTION_KEY, 'vertical');
 const magnification = inject(MAGNIFICATION_INJECTION_KEY);
-const isVertical = computed(() => orientation === "vertical");
+const isVertical = computed(() => orientation === 'vertical');
 
 const margin = ref(0);
 
@@ -51,7 +54,9 @@ const iconWidth = computed(() => {
     : calculateDistance(mouseX.value);
   if (!distance?.value || !magnification?.value) return 40;
   if (Math.abs(distanceCalc) < distance?.value) {
-    return (1 - Math.abs(distanceCalc) / distance?.value) * magnification?.value + 40;
+    return (
+      (1 - Math.abs(distanceCalc) / distance?.value) * magnification?.value + 40
+    );
   }
 
   return 40;

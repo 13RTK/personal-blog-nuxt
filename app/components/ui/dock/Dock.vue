@@ -1,29 +1,35 @@
 <template>
-  <div ref="dockRef" :class="cn(
-    'supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max rounded-2xl border p-2 backdrop-blur-md transition-all gap-4',
-    orientation === 'vertical' && 'flex-col w-[58px] h-max',
-    props.class,
-    dockClass,
-  )
-    " @mousemove="onMouseMove" @mouseleave="onMouseLeave">
+  <div
+    ref="dockRef"
+    :class="
+      cn(
+        'supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[58px] w-max rounded-2xl border p-2 backdrop-blur-md transition-all gap-4',
+        orientation === 'vertical' && 'flex-col w-[58px] h-max',
+        props.class,
+        dockClass,
+      )
+    "
+    @mousemove="onMouseMove"
+    @mouseleave="onMouseLeave"
+  >
     <slot />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, provide, type HTMLAttributes } from "vue";
-import { cn } from "@/lib/utils";
-import type { DataOrientation, Direction } from "./types";
+import { ref, computed, provide, type HTMLAttributes } from 'vue';
+import { cn } from '@/lib/utils';
+import type { DataOrientation, Direction } from './types';
 import {
   MOUSE_X_INJECTION_KEY,
   MOUSE_Y_INJECTION_KEY,
   MAGNIFICATION_INJECTION_KEY,
   DISTANCE_INJECTION_KEY,
   ORIENTATION_INJECTION_KEY,
-} from "./injectionKeys";
+} from './injectionKeys';
 
 interface DockProps {
-  class?: HTMLAttributes["class"];
+  class?: HTMLAttributes['class'];
   magnification?: number;
   distance?: number;
   direction?: Direction;
@@ -33,8 +39,8 @@ interface DockProps {
 const props = withDefaults(defineProps<DockProps>(), {
   magnification: 60,
   distance: 140,
-  direction: "middle",
-  orientation: "horizontal",
+  direction: 'middle',
+  orientation: 'horizontal',
 });
 
 const dockRef = ref<HTMLElement | null>(null);
@@ -44,9 +50,9 @@ const magnification = computed(() => props.magnification);
 const distance = computed(() => props.distance);
 
 const dockClass = computed(() => ({
-  "items-start": props.direction === "top",
-  "items-center": props.direction === "middle",
-  "items-end": props.direction === "bottom",
+  'items-start': props.direction === 'top',
+  'items-center': props.direction === 'middle',
+  'items-end': props.direction === 'bottom',
 }));
 
 function onMouseMove(e: MouseEvent) {

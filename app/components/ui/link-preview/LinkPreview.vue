@@ -1,9 +1,21 @@
 <template>
   <div
-    :class="cn('relative inline-block text-xl text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400', props.class)">
+    :class="
+      cn(
+        'relative inline-block text-xl text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400',
+        props.class,
+      )
+    "
+  >
     <!-- Trigger -->
-    <NuxtLink :to="url" :class="cn(props.linkClass)" @mousemove="handleMouseMove" @mouseenter="showPreview"
-      @mouseleave="hidePreview" target="_blank">
+    <NuxtLink
+      :to="url"
+      :class="cn(props.linkClass)"
+      @mousemove="handleMouseMove"
+      @mouseenter="showPreview"
+      @mouseleave="hidePreview"
+      target="_blank"
+    >
       <!-- <div v-if="isLoading && isVisible"
         class="absolute inset-0 z-50 flex items-center justify-center bg-white/50 dark:bg-black/50">
         <Spinner class="w-20 h-20" />
@@ -13,11 +25,28 @@
     </NuxtLink>
 
     <!-- Preview -->
-    <div v-show="isVisible" ref="preview" class="pointer-events-none absolute z-50" :style="previewStyle">
-      <div class="overflow-hidden rounded-xl shadow-xl" :class="[popClass, { 'transform-gpu': !props.isStatic }]">
-        <div class="block rounded-xl border-2 border-transparent bg-white p-1 shadow-lg dark:bg-gray-900">
-          <img :src="previewSrc" :width="width" :height="height" class="size-full rounded-lg object-cover"
-            :style="imageStyle" alt="preview" @load="handleImageLoad" />
+    <div
+      v-show="isVisible"
+      ref="preview"
+      class="pointer-events-none absolute z-50"
+      :style="previewStyle"
+    >
+      <div
+        class="overflow-hidden rounded-xl shadow-xl"
+        :class="[popClass, { 'transform-gpu': !props.isStatic }]"
+      >
+        <div
+          class="block rounded-xl border-2 border-transparent bg-white p-1 shadow-lg dark:bg-gray-900"
+        >
+          <img
+            :src="previewSrc"
+            :width="width"
+            :height="height"
+            class="size-full rounded-lg object-cover"
+            :style="imageStyle"
+            alt="preview"
+            @load="handleImageLoad"
+          />
         </div>
       </div>
     </div>
@@ -25,9 +54,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, type CSSProperties } from "vue";
-import { cn } from "@/lib/utils";
-import Spinner from "../Spinner.vue";
+import { ref, computed, reactive, type CSSProperties } from 'vue';
+import { cn } from '@/lib/utils';
+import Spinner from '../Spinner.vue';
 
 interface BaseProps {
   class?: string;
@@ -54,8 +83,8 @@ interface URLPreviewProps extends BaseProps {
 type Props = StaticImageProps | URLPreviewProps;
 const props = withDefaults(defineProps<Props>(), {
   isStatic: false,
-  imageSrc: "",
-  url: "",
+  imageSrc: '',
+  url: '',
   width: 200,
   height: 125,
 });
@@ -71,14 +100,14 @@ const previewSrc = computed(() => {
 
   const params = new URLSearchParams({
     url: props.url,
-    screenshot: "true",
-    meta: "false",
-    embed: "screenshot.url",
-    colorScheme: "light",
-    "viewport.isMobile": "true",
-    "viewport.deviceScaleFactor": "1",
-    "viewport.width": String(props.width * 3),
-    "viewport.height": String(props.height * 3),
+    screenshot: 'true',
+    meta: 'false',
+    embed: 'screenshot.url',
+    colorScheme: 'light',
+    'viewport.isMobile': 'true',
+    'viewport.deviceScaleFactor': '1',
+    'viewport.width': String(props.width * 3),
+    'viewport.height': String(props.height * 3),
   });
 
   return `https://api.microlink.io/?${params.toString()}`;
@@ -106,7 +135,7 @@ const previewStyle = computed<CSSProperties>(() => {
   const y = linkRect ? linkRect.top - previewHeight - offset : 0;
 
   return {
-    position: "fixed",
+    position: 'fixed',
     left: `${x}px`,
     top: `${y}px`,
     width: `${previewWidth}px`,
@@ -122,8 +151,8 @@ const imageStyle = computed<CSSProperties>(() => ({
 
 // Pop animation class
 const popClass = computed(() => {
-  if (!hasPopped.value) return "";
-  return "animate-pop";
+  if (!hasPopped.value) return '';
+  return 'animate-pop';
 });
 
 function handleMouseMove(event: MouseEvent) {
