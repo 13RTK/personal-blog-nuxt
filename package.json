@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@iconify/vue": "^5.0.5",
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",
     "izitoast": "^1.4.0",
@@ -21,7 +22,6 @@
     "vue-router": "^4.5.1"
   },
   "devDependencies": {
-    "@iconify/vue": "^5.0.5",
     "clsx": "^2.1.1",
     "daisyui": "^5.8.3",
     "tailwind-merge": "^3.7.3",

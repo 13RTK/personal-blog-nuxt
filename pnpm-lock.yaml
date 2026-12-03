@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@iconify/vue':
+        specifier: ^5.0.5
+        version: 5.0.5(vue@3.5.47(typescript@5.9.2))
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1(@types/node@24.3.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.8.1))
@@ -36,9 +39,6 @@ importers:
         specifier: ^4.5.1
         version: 4.5.1(vue@3.5.47(typescript@5.9.2))
     devDependencies:
-      '@iconify/vue':
-        specifier: ^5.0.5
-        version: 5.0.5(vue@3.5.47(typescript@5.9.2))
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
