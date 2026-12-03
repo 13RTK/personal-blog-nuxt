@@ -1,43 +1,54 @@
-export type Theme = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark' | 'system';
 
 const STORAGE_KEY = 'theme';
+const MODES: ThemeMode[] = ['system', 'light', 'dark'];
 
 /**
- * Shared light/dark theme state.
+ * Shared light/dark theme state with three modes.
  *
- * - Default follows the OS preference (no stored choice).
- * - Once the user toggles, the choice is persisted in localStorage.
- * - The `.dark` class drives Tailwind's `dark:` variant, `data-theme` drives daisyUI,
- *   and `color-scheme` keeps native widgets (scrollbars, form controls) in sync.
+ * - `system` (default): follows the OS preference, nothing stored.
+ * - `light` / `dark`: explicit user choice, persisted in localStorage.
+ *
+ * DOM signals kept in sync:
+ * - `.dark` on <html>  → Tailwind's `dark:` variant
+ * - `data-theme`       → daisyUI theme
+ * - `data-theme-mode`  → which icon the toggle shows
+ * - `color-scheme`     → native widgets (scrollbars, form controls)
  */
 export function useTheme() {
-  const theme = useState<Theme>('theme', () => 'light');
+  const mode = useState<ThemeMode>('theme-mode', () => 'system');
+  const systemDark = useState<boolean>('theme-system-dark', () => false);
 
-  const isDark = computed(() => theme.value === 'dark');
+  const isDark = computed(() =>
+    mode.value === 'system' ? systemDark.value : mode.value === 'dark',
+  );
 
-  function applyTheme(next: Theme, persist = true) {
-    theme.value = next;
+  function applyMode(next: ThemeMode, persist = true) {
+    mode.value = next;
 
     if (!import.meta.client) return;
+
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    systemDark.value = prefersDark;
+    const dark = next === 'system' ? prefersDark : next === 'dark';
 
     const root = document.documentElement;
-    root.classList.toggle('dark', next === 'dark');
-    root.dataset.theme = next;
-    root.style.colorScheme = next;
+    root.classList.toggle('dark', dark);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.themeMode = next;
+    root.style.colorScheme = dark ? 'dark' : 'light';
 
-    if (persist) localStorage.setItem(STORAGE_KEY, next);
+    if (!persist) return;
+
+    if (next === 'system') localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, next);
   }
 
-  function toggleTheme() {
-    applyTheme(isDark.value ? 'light' : 'dark');
+  /** system → light → dark → system */
+  function cycleMode() {
+    const index = MODES.indexOf(mode.value);
+    applyMode(MODES[(index + 1) % MODES.length]!);
   }
 
-  function resetToSystem() {
-    if (!import.meta.client) return;
-    localStorage.removeItem(STORAGE_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(prefersDark ? 'dark' : 'light', false);
-  }
-
-  return { theme, isDark, applyTheme, toggleTheme, resetToSystem };
+  return { mode, isDark, applyMode, cycleMode };
 }

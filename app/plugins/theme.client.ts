@@ -1,19 +1,15 @@
 export default defineNuxtPlugin(() => {
-  const { applyTheme } = useTheme();
+  const { mode, applyMode } = useTheme();
 
   const stored = localStorage.getItem('theme');
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const initial = stored === 'light' || stored === 'dark' ? stored : 'system';
 
   // Sync state with what the inline head script already applied before paint.
-  if (stored === 'light' || stored === 'dark') {
-    applyTheme(stored, false);
-  } else {
-    applyTheme(media.matches ? 'dark' : 'light', false);
-  }
+  applyMode(initial, false);
 
   // Follow the OS only while the user has not made an explicit choice.
-  media.addEventListener('change', (event) => {
-    if (localStorage.getItem('theme')) return;
-    applyTheme(event.matches ? 'dark' : 'light', false);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (mode.value !== 'system') return;
+    applyMode('system', false);
   });
 });

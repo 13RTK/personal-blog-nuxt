@@ -138,3 +138,15 @@ html.light {
 .theme-transition > * {
   @apply transition-colors duration-2000;
 }
+
+/* Theme toggle icons: visibility is driven by data-theme-mode, which the
+   inline head script sets before first paint (so no hydration mismatch). */
+.theme-icon {
+  display: none;
+}
+html:not([data-theme-mode]) .theme-icon-system,
+html[data-theme-mode='system'] .theme-icon-system,
+html[data-theme-mode='light'] .theme-icon-light,
+html[data-theme-mode='dark'] .theme-icon-dark {
+  display: block;
+}
