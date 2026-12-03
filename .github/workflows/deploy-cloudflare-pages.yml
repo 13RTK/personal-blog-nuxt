@@ -14,13 +14,13 @@ permissions:
   deployments: write
 
 env:
-  # Cloudflare Pages 项目名（wrangler pages deploy 的目标）
-  CF_PAGES_PROJECT: personal-blog-nuxt
-  # 必须与 Cloudflare 项目里的 Production branch 一致，
-  # 否则部署只会进 Preview，线上站点不会更新。
-  # 查看位置：Cloudflare Dashboard → Workers & Pages → 项目 → Settings → Build → Production branch
+  # Cloudflare Pages project name (the target of `wrangler pages deploy`).
+  CF_PAGES_PROJECT: personal-blog
+  # Must match the Production branch configured on the Cloudflare project,
+  # otherwise the deploy only lands in Preview and the live site is not updated.
+  # Where to check: Cloudflare Dashboard -> Workers & Pages -> project -> Settings -> Build -> Production branch
   PRODUCTION_BRANCH: main
-  # Nitro cloudflare-pages preset 的产物目录
+  # Output directory of the Nitro cloudflare-pages preset.
   BUILD_OUTPUT_DIR: dist
 
 jobs:

@@ -25,7 +25,7 @@ The extension shells out to the locally installed `oxfmt` via `oxfmt --lsp`, so 
 
 ## Deploy
 
-Push to `main` → GitHub Actions (`.github/workflows/deploy-cloudflare-pages.yml`) → `wrangler pages deploy dist`.
+Push to `main` → GitHub Actions (`.github/workflows/deploy-cloudflare-pages.yml`) → `wrangler pages deploy dist` into the `personal-blog` Pages project.
 
 The repository needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; without them the deploy step fails while the build step still succeeds.
 
