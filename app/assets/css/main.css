@@ -150,3 +150,43 @@ html[data-theme-mode='light'] .theme-icon-light,
 html[data-theme-mode='dark'] .theme-icon-dark {
   display: block;
 }
+
+/* Circular theme reveal from the toggle button (View Transitions API). */
+html.theme-reveal-active .theme-transition > * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 480ms ease-in-out;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(
+      0px at var(--theme-reveal-x, 100%) var(--theme-reveal-y, 0%)
+    );
+  }
+  to {
+    clip-path: circle(
+      var(--theme-reveal-r, 150vmax) at var(--theme-reveal-x, 100%)
+        var(--theme-reveal-y, 0%)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

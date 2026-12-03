@@ -45,10 +45,19 @@ export function useTheme() {
   }
 
   /** system → light → dark → system */
-  function cycleMode() {
-    const index = MODES.indexOf(mode.value);
-    applyMode(MODES[(index + 1) % MODES.length]!);
+  function nextMode(): ThemeMode {
+    return MODES[(MODES.indexOf(mode.value) + 1) % MODES.length]!;
   }
 
-  return { mode, isDark, applyMode, cycleMode };
+  function cycleMode() {
+    applyMode(nextMode());
+  }
+
+  /** Swaps only the toggle icon (data-theme-mode), leaving colors untouched. */
+  function previewMode(next: ThemeMode) {
+    mode.value = next;
+    if (import.meta.client) document.documentElement.dataset.themeMode = next;
+  }
+
+  return { mode, isDark, applyMode, cycleMode, nextMode, previewMode };
 }

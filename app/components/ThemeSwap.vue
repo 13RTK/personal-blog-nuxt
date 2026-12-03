@@ -4,7 +4,7 @@
     class="rounded-full p-1.5 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
     aria-label="切换明暗模式"
     title="切换明暗模式"
-    @click="cycleMode"
+    @click="onToggle"
   >
     <!-- system: shown in follow-system mode -->
     <svg
@@ -47,5 +47,59 @@
 </template>
 
 <script setup lang="ts">
-const { cycleMode } = useTheme();
+const { nextMode, previewMode, applyMode } = useTheme();
+
+/** Time for the icon to land before the color reveal starts. */
+const ICON_DELAY = 180;
+let running = false;
+
+function onToggle(event: MouseEvent) {
+  if (running) return;
+
+  const next = nextMode();
+
+  // 1. Icon first.
+  previewMode(next);
+
+  const root = document.documentElement;
+  // CSS color transitions would fight the view-transition snapshot.
+  const commit = () => {
+    root.classList.add('theme-reveal-active');
+    applyMode(next);
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const startViewTransition = (
+    document as Document & {
+      startViewTransition?: (callback: () => void) => { finished: Promise<void> };
+    }
+  ).startViewTransition;
+
+  if (reduced || typeof startViewTransition !== 'function') {
+    commit();
+    root.classList.remove('theme-reveal-active');
+    return;
+  }
+
+  // 2. Reveal the new theme from the toggle button.
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+
+  root.style.setProperty('--theme-reveal-x', `${x}px`);
+  root.style.setProperty('--theme-reveal-y', `${y}px`);
+  root.style.setProperty('--theme-reveal-r', `${radius}px`);
+
+  running = true;
+  window.setTimeout(() => {
+    const transition = startViewTransition.call(document, commit);
+    transition.finished.finally(() => {
+      running = false;
+      root.classList.remove('theme-reveal-active');
+    });
+  }, ICON_DELAY);
+}
 </script>
