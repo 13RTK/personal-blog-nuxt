@@ -1,5 +1,9 @@
 allowBuilds:
   esbuild: true
+  # wrangler pulls workerd, whose postinstall downloads the runtime binary.
+  # cloudflare/wrangler-action installs wrangler at deploy time, so pnpm needs
+  # this approval in CI as well.
+  workerd: true
 
 # pnpm 12 defaults to minimumReleaseAge: 1440 (nothing published in the last
 # 24 hours is installed). Instead of exempting packages with exclude, too-new
