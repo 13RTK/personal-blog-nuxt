@@ -17,7 +17,9 @@ push 到 `main` → GitHub Actions（`.github/workflows/deploy-cloudflare-pages.
 
 ## pnpm 注意事项
 
-- **重新安装依赖用 `pnpm ci`**（= 先 clean 再按 frozen lockfile 安装，pnpm 10 起支持）。需要重新生成 lockfile 时才用 `pnpm install`。
+- **版本**：`packageManager` 为 `pnpm@12.23.0`（作者本机版本）。pnpm 12 的配置写在 `pnpm-workspace.yaml`，不再是 `.npmrc`。
+- **重新安装依赖用 `pnpm ci`**（= 先 clean 再按 frozen lockfile 安装）。需要重新生成 lockfile 时才用 `pnpm install`。
 - **不要用 `pnpm install --offline`。** 实测会先删掉 `node_modules` 再因 store 缺 tarball 而报错，等于把依赖装坏。
+- **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`**：pnpm 12 默认 `minimumReleaseAge: 1440`（24 小时内发布的新版本不安装）。当前策略是**回退版本**而不是放行：`pnpm-workspace.yaml` 的 `overrides` 把太新的传递依赖钉在窗口之外的版本，`vue` 在 `package.json` 中精确钉为 `3.5.46`。升级依赖后如果再次报错，需要重新核对并更新这些钉子（或临时设 `minimumReleaseAge: 0`）。CI 同样受此策略约束，配置文件必须一起提交。
 - `pnpm outdated` 需要可写的 store，必要时加 `--store-dir`。
 - 依赖改动后必须 `pnpm build` 验证，不要只看 `pnpm dev`。
