@@ -6,7 +6,20 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ['~/assets/css/main.css'],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        // Nuxt 4.7 still sets the deprecated `css.devSourcemap` Vite option, which
+        // Vite 8 warns about twice per build. Drop it before the config is resolved.
+        // Remove once Nuxt stops setting it.
+        name: 'strip-deprecated-css-dev-sourcemap',
+        config(config) {
+          if (config.css) {
+            delete config.css.devSourcemap;
+          }
+        },
+      },
+    ],
   },
   modules: ['motion-v/nuxt', 'nuxt-toast'],
   app: {

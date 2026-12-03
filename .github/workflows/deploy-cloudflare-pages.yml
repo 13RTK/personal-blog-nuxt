@@ -52,4 +52,6 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
-          command: pages deploy ${{ env.BUILD_OUTPUT_DIR }} --project-name=${{ env.CF_PAGES_PROJECT }} --branch=${{ env.PRODUCTION_BRANCH }}
+          # --commit-dirty=true: the build output (dist/) is untracked, so wrangler
+          # would otherwise warn that the working directory has uncommitted changes.
+          command: pages deploy ${{ env.BUILD_OUTPUT_DIR }} --project-name=${{ env.CF_PAGES_PROJECT }} --branch=${{ env.PRODUCTION_BRANCH }} --commit-dirty=true
