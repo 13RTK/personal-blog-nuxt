@@ -55,14 +55,14 @@ Do **not** add an `index.ts` inside `ui/<name>/` that re-exports the same-named 
 
 Read only what the task needs; do not read them all.
 
-| File | Contents | When to read |
-| --- | --- | --- |
-| [`docs/tech-stack.md`](docs/tech-stack.md) | dependency list and choices, package manager | adding/removing deps, judging upgrades |
-| [`docs/routing.md`](docs/routing.md) | current route table, navigation conventions | adding pages, changing navigation |
-| [`docs/component-library.md`](docs/component-library.md) | **daisyUI + Inspira UI**, icon library limits | before writing any UI |
-| [`docs/styling-rules.md`](docs/styling-rules.md) | hard frontend style requirements | templates, class names, styling |
-| [`docs/theme-system.md`](docs/theme-system.md) | three-state theme, View Transitions, anti-flash | changing theme code |
-| [`docs/development.md`](docs/development.md) | dev/build/deploy commands, pnpm notes, oxfmt | running commands, build failures |
-| [`docs/conventions.md`](docs/conventions.md) | commit style, files kept out of the repo | committing code |
+| File                                                     | Contents                                        | When to read                           |
+| -------------------------------------------------------- | ----------------------------------------------- | -------------------------------------- |
+| [`docs/tech-stack.md`](docs/tech-stack.md)               | dependency list and choices, package manager    | adding/removing deps, judging upgrades |
+| [`docs/routing.md`](docs/routing.md)                     | current route table, navigation conventions     | adding pages, changing navigation      |
+| [`docs/component-library.md`](docs/component-library.md) | **daisyUI + Inspira UI**, icon library limits   | before writing any UI                  |
+| [`docs/styling-rules.md`](docs/styling-rules.md)         | hard frontend style requirements                | templates, class names, styling        |
+| [`docs/theme-system.md`](docs/theme-system.md)           | three-state theme, View Transitions, anti-flash | changing theme code                    |
+| [`docs/development.md`](docs/development.md)             | dev/build/deploy commands, pnpm notes, oxfmt    | running commands, build failures       |
+| [`docs/conventions.md`](docs/conventions.md)             | commit style, files kept out of the repo        | committing code                        |
 
 All documentation and code comments in this repository are written in English.

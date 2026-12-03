@@ -6,12 +6,5 @@
   "sortTailwindcss": {
     "stylesheet": "app/assets/css/main.css",
     "functions": ["cn", "clsx", "cva", "twMerge"]
-  },
-  "ignorePatterns": [
-    "**/*.md",
-    "**/*.yaml",
-    "**/*.yml",
-    "pnpm-workspace.yaml",
-    "pnpm-lock.yaml"
-  ]
+  }
 }
