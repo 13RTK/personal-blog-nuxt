@@ -1,19 +1,19 @@
 <template>
   <header class="flex items-center gap-x-3">
     <!-- Avatar -->
-    <section class="avatar avatar-online avatar-placeholder">
-      <div class="bg-neutral text-neutral-content w-32 rounded-full">
+    <section class="avatar-online avatar avatar-placeholder">
+      <div class="w-32 rounded-full bg-neutral text-neutral-content">
         <span class="text-4xl">AJ</span>
       </div>
     </section>
 
     <section class="grow">
       <h1
-        class="sm:text-7xl text-4xl font-medium text-gray-800 dark:text-neutral-200"
+        class="text-4xl font-medium text-gray-800 sm:text-7xl dark:text-neutral-200"
       >
         Alex John
       </h1>
-      <p class="sm:text-4xl text-2xl text-gray-600 dark:text-neutral-400">
+      <p class="text-2xl text-gray-600 sm:text-4xl dark:text-neutral-400">
         Full Stack Developer, Content Creator
       </p>
     </section>

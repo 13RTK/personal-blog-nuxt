@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center justify-center my-2 w-full">
+  <div class="my-2 flex w-full items-center justify-center">
     <UiAnimateGrid :cards>
       <template #logo="{ logo }">
         <img class="logo mx-auto h-10 w-auto" :src="logo" />

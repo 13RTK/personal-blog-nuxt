@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="footer sm:footer-horizontal text-gray-800 dark:text-neutral-200 items-center p-4 w-full mt-4"
+    class="mt-4 footer w-full items-center p-4 text-gray-800 sm:footer-horizontal dark:text-neutral-200"
   >
     <!-- Copyright -->
     <aside class="grid-flow-col items-center">

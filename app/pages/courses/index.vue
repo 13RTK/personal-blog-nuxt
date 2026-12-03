@@ -24,7 +24,7 @@
       >
         Check it on
         <NuxtLink
-          class="text-blue-600 dark:text-blue-400 cursor-pointer hover:underline"
+          class="cursor-pointer text-blue-600 hover:underline dark:text-blue-400"
           to="https://github.com/13rtk"
           target="_blank"
         >
@@ -32,7 +32,7 @@
         </NuxtLink>
         /
         <NuxtLink
-          class="text-pink-600 dark:text-pink-400 cursor-pointer hover:underline"
+          class="cursor-pointer text-pink-600 hover:underline dark:text-pink-400"
           to="https://github.com/13rtk"
           target="_blank"
         >
@@ -40,7 +40,7 @@
         </NuxtLink>
       </div>
       <button
-        class="w-fit rounded-full bg-black px-4 py-2 text-white dark:bg-white dark:text-black cursor-pointer hover:opacity-80 transition-opacity"
+        class="w-fit cursor-pointer rounded-full bg-black px-4 py-2 text-white transition-opacity hover:opacity-80 dark:bg-white dark:text-black"
         @click="() => $router.push('/')"
       >
         Back Home

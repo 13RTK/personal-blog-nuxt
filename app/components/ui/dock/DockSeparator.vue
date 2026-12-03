@@ -3,7 +3,7 @@
     :class="
       cn(
         'relative block bg-secondary',
-        orientation === 'vertical' ? 'w-4/5 h-0.5' : 'h-4/5 w-0.5',
+        orientation === 'vertical' ? 'h-0.5 w-4/5' : 'h-4/5 w-0.5',
       )
     "
   ></div>

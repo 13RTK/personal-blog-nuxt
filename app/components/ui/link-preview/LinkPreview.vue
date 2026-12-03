@@ -2,7 +2,7 @@
   <div
     :class="
       cn(
-        'relative inline-block text-xl text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:outline-hidden focus:decoration-2 dark:text-neutral-500 dark:hover:text-neutral-400',
+        'relative inline-block text-xl text-gray-500 underline hover:text-gray-800 hover:decoration-2 focus:decoration-2 focus:outline-hidden dark:text-neutral-500 dark:hover:text-neutral-400',
         props.class,
       )
     "

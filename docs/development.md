@@ -15,6 +15,8 @@ pnpm format:check # check only, no writes
 
 Configured in `.oxfmtrc.json`, migrated from `.prettierrc` with `oxfmt --migrate=prettier`. `printWidth` stays at 80 to match the existing code.
 
+Tailwind class sorting is enabled through `sortTailwindcss`, using `app/assets/css/main.css` as the stylesheet so daisyUI component classes are ordered correctly, and treating `cn`, `clsx`, `cva` and `twMerge` as class-holding functions.
+
 - **Never format `pnpm-workspace.yaml`**: oxfmt treats it as JSON, strips the comments and even drops `minimumReleaseAge`. The file is excluded explicitly in `ignorePatterns` (the `**/*.yaml` glob does not match it).
 - Markdown and YAML are excluded entirely so documentation tables are not reflowed.
 

@@ -21,7 +21,7 @@
         </div>
         <ul
           tabindex="0"
-          class="menu menu-sm dropdown-content text-black dark:text-white dark:bg-black bg-white rounded-box z-1 mt-3 w-52 p-2 shadow"
+          class="dropdown-content menu z-1 mt-3 w-52 menu-sm rounded-box bg-white p-2 text-black shadow dark:bg-black dark:text-white"
         >
           <li>
             <NuxtLink to="/">Home</NuxtLink>
@@ -57,7 +57,7 @@
       </div>
       <NuxtLink
         to="/"
-        class="inline-flex items-center px-3 py-1 font-semibold sm:text-3xl text-sm text-transparent from-cyan-300 to-pink-500 bg-clip-text bg-gradient-to-r"
+        class="inline-flex items-center bg-gradient-to-r from-cyan-300 to-pink-500 bg-clip-text px-3 py-1 text-sm font-semibold text-transparent sm:text-3xl"
       >
         Alex John'Blog</NuxtLink
       >
