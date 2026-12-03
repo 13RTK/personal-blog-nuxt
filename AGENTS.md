@@ -1,6 +1,6 @@
 # AGENTS.md
 
-个人博客与课程展示站点。Nuxt 4 + Vue 3 + Tailwind CSS 4 + daisyUI 5，静态输出后部署到 Cloudflare Pages。
+个人博客与课程展示站点。Nuxt 4 + Vue 3 + Tailwind CSS 4，组件库用 daisyUI 5 与 Inspira UI，静态输出后部署到 Cloudflare Pages。
 
 ---
 
@@ -12,7 +12,7 @@
 | 路由 | `vue-router` `^4.5.1` | 由 Nuxt 文件路由自动生成，无需手写 |
 | **样式底座** | **Tailwind CSS `^4.3.5`** + `@tailwindcss/vite` | 无 `tailwind.config.js`，配置全部写在 CSS 里 |
 | **组件库** | **daisyUI `^5.8.3`** | 通过 `@plugin "daisyui";` 引入，见 `app/assets/css/main.css` |
-| UI 组件 | `app/components/ui/**` | magicui / shadcn-vue 风格的**本地源码**组件，不是 npm 包 |
+| UI 组件 | `app/components/ui/**` | **Inspira UI**（基于 shadcn-vue 的 Vue 组件库）的**本地源码**组件，不是 npm 依赖 |
 | 动画 | `motion-v` `^2.13.0` | Nuxt 模块 `motion-v/nuxt`，组件 `<Motion>` |
 | 图标 | `@iconify/vue` `^5.0.5` | 显式 `import { Icon } from '@iconify/vue'`，使用 `ic:baseline-*` 等图标名 |
 | 通知 | `nuxt-toast` `1.4.0` + `izitoast` | `izitoast` 是 `nuxt-toast` 的 peerDependency，不能删 |
@@ -81,20 +81,21 @@ personal-blog-nuxt/
 
 ## 4. 组件库（重点）
 
-**这个项目以 daisyUI 为主组件库，Tailwind 为唯一样式语言。**
+**这个项目有两个组件库：daisyUI（通用 UI）+ Inspira UI（动效/展示型组件），样式语言只有 Tailwind。**
 
 - daisyUI 通过 `@plugin "daisyui";` 引入（`app/assets/css/main.css` 第 2 行），无需 `data-theme` 之外的额外配置。
 - 已在用的 daisyUI 组件：`navbar`（含 `navbar-start/center/end`）、`dropdown` + `dropdown-content`、`menu` / `menu-sm`、`btn` / `btn-ghost`、`tooltip` / `tooltip-bottom` / `tooltip-content`、`footer` / `footer-horizontal`、`link`、`rounded-box`。
-- `app/components/ui/**` 里的组件是 magicui / shadcn-vue 风格的**项目内源码**，可直接改，但改动前先确认是否还有别处引用。
+- **Inspira UI**（https://inspira-ui.com）是第二个组件库：`AuroraBackground`、`Dock`（`DockIcon` / `DockSeparator`）、`AnimateGrid`、`LinkPreview`、`ExpandableGallery` 等均来自它。它不是 npm 包，而是通过 shadcn-vue CLI 从 registry 拉取源码到 `app/components/ui/`，所以可以直接改；`components.json` 就是这套 CLI 的配置（别名 `@/components`、`@/lib`、`@/components/ui`）。改动前先确认组件是否被别处引用。
 
 ### 前端样式硬性要求
 
-1. **优先使用现成组件库提供的组件，而不是手写一份。** 需要按钮、下拉、菜单、提示、对话框、徽章、骨架屏、加载态时，先用 daisyUI 对应的类（如 `btn`、`dropdown`、`modal`、`badge`、`skeleton`、`loading`、`alert`、`tooltip`、`tabs`、`table`、`join`、`drawer`），需要动画/交互组件时先用 `app/components/ui/` 里已有的。
+1. **优先使用现成组件库提供的组件，而不是手写一份。** 需要按钮、下拉、菜单、提示、对话框、徽章、骨架屏、加载态时，先用 daisyUI 对应的类（如 `btn`、`dropdown`、`modal`、`badge`、`skeleton`、`loading`、`alert`、`tooltip`、`tabs`、`table`、`join`、`drawer`）；需要动效、背景、画廊、Dock 这类展示型组件时，先看 `app/components/ui/` 里是否已有 Inspira UI 的现成实现。
 2. **确实没有现成组件时才自己写**，并且：
-   - 先查 daisyUI 组件清单（https://daisyui.com/components/）确认真的没有；
+   - 先查 daisyUI 组件清单（https://daisyui.com/components/）和 Inspira UI 组件清单（https://inspira-ui.com/components）确认真的没有；
+   - 优先从 Inspira UI registry 拉取现成源码（shadcn-vue CLI），而不是从零实现同类效果；
    - 自写组件放到 `app/components/ui/<语义目录>/`，遵循上面的自动导入前缀约定；
    - 用 `cn()` 合并类名，不要把条件类名拼接成字符串。
-3. **不要引入第二套 UI 库**（Element Plus、Naive、Vuetify、Ant Design Vue 等）。需要新组件时优先扩展现有 daisyUI + `ui/` 组合。
+3. **不要引入第三套 UI 库**（Element Plus、Naive、Vuetify、Ant Design Vue 等）。需要新组件时优先扩展现有 daisyUI + Inspira UI 组合。
 4. **不要为样式问题写全局 hack。** 全局样式只放在 `app/assets/css/main.css`，且必须限定作用域（如 `html[data-theme-mode='dark'] .xxx`）。
 5. **图标统一用 Iconify**（`import { Icon } from '@iconify/vue'`），不要内联大段 `<svg>` 路径（`ThemeSwap.vue` 的例外是三态切换需要精确控制图标堆叠）。
 6. 明暗两套都要照顾：`dark:` 变体 + daisyUI 语义色，不要只写浅色样式。
