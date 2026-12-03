@@ -1,14 +1,17 @@
 allowBuilds:
   esbuild: true
 
-# pnpm 12 默认 minimumReleaseAge: 1440（24 小时内发布的新版本不安装）。
-# 不使用 exclude 放行，而是把「太新」的包回退到 24 小时窗口之外的最新版本。
-# 代价：overrides 会一直钉住这些传递依赖，直到手动删除；升级依赖时要回来复查。
+# pnpm 12 defaults to minimumReleaseAge: 1440 (nothing published in the last
+# 24 hours is installed). Instead of exempting packages with exclude, too-new
+# versions are rolled back to the newest release outside the window.
+# Cost: these overrides pin transitive dependencies until removed by hand;
+# revisit them whenever dependencies are upgraded.
 minimumReleaseAge: 1440
 
 overrides:
-  # Vue 核心包（package.json 已把 vue 精确钉为 3.5.46）。
-  # 不能用 '@vue/*' 通配：会连带命中 @vue/devtools-api（版本线完全不同）。
+  # Vue core packages (package.json pins vue to exactly 3.5.46).
+  # Do not use the '@vue/*' wildcard: it also matches @vue/devtools-api,
+  # which is on a completely different version line.
   '@vue/compiler-core': 3.5.46
   '@vue/compiler-dom': 3.5.46
   '@vue/compiler-sfc': 3.5.46
@@ -18,11 +21,11 @@ overrides:
   '@vue/runtime-dom': 3.5.46
   '@vue/server-renderer': 3.5.46
   '@vue/shared': 3.5.46
-  # vite / rollup 链路
+  # vite / rollup chain
   '@rollup/pluginutils': 5.5.1
-  # browserslist 数据链路
+  # browserslist data chain
   baseline-browser-mapping: 2.11.41
   electron-to-chromium: 1.5.497
-  # Nitro / URL 处理链路
+  # Nitro / URL handling chain
   seroval: 1.8.4
   bare-url: 2.6.0

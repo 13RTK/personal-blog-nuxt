@@ -2,8 +2,8 @@
   <button
     type="button"
     class="rounded-full p-1.5 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-    aria-label="切换明暗模式"
-    title="切换明暗模式"
+    aria-label="Toggle light/dark mode"
+    title="Toggle light/dark mode"
     @click="onToggle"
   >
     <span class="relative block h-10 w-10 overflow-hidden">

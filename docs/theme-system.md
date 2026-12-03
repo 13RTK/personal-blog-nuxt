@@ -1,12 +1,12 @@
-# 主题系统
+# Theme system
 
-> 何时读：改 `ThemeSwap.vue`、`useTheme.ts`、`main.css` 里的主题相关规则，或遇到明暗闪烁 / hydration 警告时。
+> When to read: changing `ThemeSwap.vue`, `useTheme.ts` or the theme rules in `main.css`, or debugging a light/dark flash or hydration warning.
 
-三态模式：`system`（默认，跟随系统）→ `light` → `dark` 循环。
+Three-state mode: `system` (default, follows the OS) → `light` → `dark`, cycling.
 
-- **首屏**：`nuxt.config.ts` 的 `app.head.script` 内联 IIFE 在首次绘制前设置 `html.dark`、`data-theme`、`data-theme-mode`、`color-scheme`，避免闪烁。
-- **运行时**：`app/composables/useTheme.ts`（`applyMode` / `nextMode` / `previewMode`）配合 `app/plugins/theme.client.ts`。
-- **图标状态由 CSS 驱动**（`html[data-theme-mode='...']` 选择器），不用 Vue 的 `v-if`，避免 hydration mismatch。
-- **切换动画**：`ThemeSwap.vue` 先让图标滑动落位（`ICON_DELAY = 340ms`），再用 View Transitions API 做从按钮扩散的圆形揭示（`::view-transition-new(root)` + `clip-path: circle()`）。
-- 必须保留 `prefers-reduced-motion` 分支。
-- `.dark` 变体由 `@custom-variant dark (&:is(.dark *));` 定义，所以 `dark:` 前缀依赖 `html.dark` 类，而不是 `data-theme`。
+- **First paint**: the inline IIFE in `app.head.script` of `nuxt.config.ts` sets `html.dark`, `data-theme`, `data-theme-mode` and `color-scheme` before the first paint to avoid a flash.
+- **Runtime**: `app/composables/useTheme.ts` (`applyMode` / `nextMode` / `previewMode`) together with `app/plugins/theme.client.ts`.
+- **Icon state is driven by CSS** (`html[data-theme-mode='...']` selectors), not by Vue `v-if`, to avoid hydration mismatches.
+- **Switch animation**: `ThemeSwap.vue` first slides the icon into place (`ICON_DELAY = 340ms`), then uses the View Transitions API for a circular reveal expanding from the button (`::view-transition-new(root)` + `clip-path: circle()`).
+- The `prefers-reduced-motion` branch must be kept.
+- The `.dark` variant is defined by `@custom-variant dark (&:is(.dark *));`, so the `dark:` prefix depends on the `html.dark` class, not on `data-theme`.

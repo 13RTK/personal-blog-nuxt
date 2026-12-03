@@ -1,29 +1,29 @@
-# 组件库
+# Component libraries
 
-> 何时读：写任何 UI 之前。这是本项目最容易踩坑的部分。
+> When to read: before writing any UI. This is the most error-prone part of the project.
 
-**这个项目有两个组件库：daisyUI（通用 UI）+ Inspira UI（动效/展示型组件），样式语言只有 Tailwind。**
+**The project has two component libraries: daisyUI (general UI) and Inspira UI (motion/display components). Tailwind is the only styling language.**
 
-## daisyUI（主组件库）
+## daisyUI (primary library)
 
-通过 `@plugin "daisyui";` 引入（`app/assets/css/main.css` 第 2 行），无需 `data-theme` 之外的额外配置。
+Loaded via `@plugin "daisyui";` (line 2 of `app/assets/css/main.css`); no configuration beyond `data-theme` is needed.
 
-已在用的组件：`navbar`（含 `navbar-start/center/end`）、`dropdown` + `dropdown-content`、`menu` / `menu-sm`、`btn` / `btn-ghost`、`tooltip` / `tooltip-bottom` / `tooltip-content`、`footer` / `footer-horizontal`、`link`、`rounded-box`。
+Components already in use: `navbar` (with `navbar-start/center/end`), `dropdown` + `dropdown-content`, `menu` / `menu-sm`, `btn` / `btn-ghost`, `tooltip` / `tooltip-bottom` / `tooltip-content`, `footer` / `footer-horizontal`, `link`, `rounded-box`.
 
-组件清单：https://daisyui.com/components/
+Component list: https://daisyui.com/components/
 
-## Inspira UI（第二个组件库）
+## Inspira UI (second library)
 
 https://inspira-ui.com
 
-`AuroraBackground`、`Dock`（`DockIcon` / `DockSeparator`）、`AnimateGrid`、`LinkPreview`、`ExpandableGallery` 等均来自它。
+`AuroraBackground`, `Dock` (`DockIcon` / `DockSeparator`), `AnimateGrid`, `LinkPreview`, `ExpandableGallery` and others come from it.
 
-它不是 npm 包，而是通过 shadcn-vue CLI 从 registry 拉取源码到 `app/components/ui/`，所以可以直接改。`components.json` 就是这套 CLI 的配置（别名 `@/components`、`@/lib`、`@/components/ui`）。改动前先确认组件是否被别处引用。
+It is not an npm package: components are pulled from the registry into `app/components/ui/` with the shadcn-vue CLI, so the source can be edited directly. `components.json` configures that CLI (aliases `@/components`, `@/lib`, `@/components/ui`). Before editing a component, check whether anything else references it.
 
-组件清单：https://inspira-ui.com/components
+Component list: https://inspira-ui.com/components
 
-## 图标注意
+## Icon caveat
 
-`components.json` 的 `iconLibrary` 只能是 shadcn-vue CLI 支持的 `lucide` / `tabler` / `hugeicons` / `phosphor` / `remixicon`（见 CLI 的 `ICON_LIBRARIES` 常量），**没有 `iconify` 选项**。
+`iconLibrary` in `components.json` only accepts what the shadcn-vue CLI supports: `lucide` / `tabler` / `hugeicons` / `phosphor` / `remixicon` (see the CLI's `ICON_LIBRARIES` constant). **There is no `iconify` option.**
 
-本项目实际用 `@iconify/vue`，所以 `iconLibrary` 保持 `lucide`（registry 的源库，CLI 会跳过图标转换）。拉取 Inspira UI 组件后，手动把 `lucide` 图标 import 换成 `<Icon icon="..." />`。
+This project actually uses `@iconify/vue`, so `iconLibrary` stays `lucide` (the registry's source library, which makes the CLI skip icon transformation). After pulling an Inspira UI component, replace the `lucide` icon imports with `<Icon icon="..." />` by hand.

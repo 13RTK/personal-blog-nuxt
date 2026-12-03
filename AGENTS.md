@@ -1,21 +1,68 @@
 # AGENTS.md
 
-个人博客与课程展示站点。Nuxt 4 + Vue 3 + Tailwind CSS 4，组件库用 daisyUI 5 与 Inspira UI，静态输出后部署到 Cloudflare Pages。
+Personal blog and course showcase. Nuxt 4 + Vue 3 + Tailwind CSS 4, with daisyUI 5 and Inspira UI as component libraries. Statically built and deployed to Cloudflare Pages.
 
-**约束按主题拆分在 `docs/` 下，按需读取对应文件，不要一次性全读。**
+## Project structure
 
-| 文件 | 内容 | 何时读 |
+```
+personal-blog-nuxt/
+├── app/
+│   ├── app.vue                    # root layout: navbar + <NuxtPage /> + footer
+│   ├── assets/css/main.css        # the only global style entry (Tailwind + daisyUI + theme tokens + animations)
+│   ├── components/
+│   │   ├── Navbar.vue             # top navigation (daisyUI navbar / dropdown / menu / btn)
+│   │   ├── DockNav.vue            # bottom dock navigation (daisyUI tooltip + Iconify)
+│   │   ├── Footer.vue             # footer (daisyUI footer)
+│   │   ├── ThemeSwap.vue          # light/dark toggle (three states: system / light / dark)
+│   │   └── ui/                   # reusable UI components, grouped by feature
+│   │       ├── Spinner.vue
+│   │       ├── animate-grid/AnimateGrid.vue
+│   │       ├── aurora-background/AuroraBackground.vue
+│   │       ├── dock/              # Dock.vue / DockIcon.vue / DockSeparator.vue / types.ts / injectionKeys.ts
+│   │       ├── expandable-gallery/ExpandableGallery.vue
+│   │       ├── home/              # Profile / CourseGrid / CourseGallery / Paragraph / SocialLinks
+│   │       └── link-preview/LinkPreview.vue
+│   ├── composables/useTheme.ts    # three-state theme: applyMode / nextMode / previewMode / isDark
+│   ├── lib/utils.ts              # cn() = twMerge(clsx(...))
+│   ├── pages/                    # file-based routing
+│   └── plugins/theme.client.ts    # client-side theme init + prefers-color-scheme listener
+├── docs/                         # per-topic constraints, indexed below
+├── public/                       # favicon.ico / robots.txt / imgs
+├── .github/workflows/deploy-cloudflare-pages.yml   # build and deploy on push to main
+├── components.json               # shadcn-vue CLI config (aliases @/components, @/lib, ...)
+├── nuxt.config.ts                # modules, Vite plugins, anti-flash inline script, Nitro preset
+├── tsconfig.json                 # extends ./.nuxt/tsconfig.json
+└── package.json
+```
+
+## Component naming
+
+Components under `app/components/ui/` are auto-imported by Nuxt, with a prefix derived from the directory path:
+
+- `ui/Spinner.vue` → `<UiSpinner />`
+- `ui/home/Profile.vue` → `<UiHomeProfile />`
+- `ui/dock/DockIcon.vue` → `<UiDockIcon />`
+
+Do **not** add an `index.ts` inside `ui/<name>/` that re-exports the same-named component: it collides with the `.vue` auto-import and triggers a `NUXT_B3011` warning (this already happened with `UiAuroraBackground`; the `index.ts` was removed).
+
+## Hard rules
+
+1. **Use an existing component before writing one.** If daisyUI has it, use daisyUI. For motion/display components, check whether `app/components/ui/` already has an Inspira UI implementation. See [`docs/styling-rules.md`](docs/styling-rules.md).
+2. **Never put `index.ts` re-exports in `ui/<name>/`** (see above).
+3. **Theme icon state is driven by CSS** (`html[data-theme-mode='...']`), never by Vue `v-if`, to avoid hydration mismatches. See [`docs/theme-system.md`](docs/theme-system.md).
+
+## Reference docs
+
+Read only what the task needs; do not read them all.
+
+| File | Contents | When to read |
 | --- | --- | --- |
-| [`docs/tech-stack.md`](docs/tech-stack.md) | 依赖清单与选型、包管理器 | 增删依赖、判断能否升级 |
-| [`docs/structure.md`](docs/structure.md) | 目录树、组件自动导入前缀规则 | 新增/移动文件、新建组件 |
-| [`docs/routing.md`](docs/routing.md) | 现有路由表与跳转约定 | 新增页面、改导航 |
-| [`docs/component-library.md`](docs/component-library.md) | **daisyUI + Inspira UI 两个组件库**、图标库限制 | 写任何 UI 之前 |
-| [`docs/styling-rules.md`](docs/styling-rules.md) | 前端样式硬性要求（优先用现成组件） | 写模板、加类名、调样式 |
-| [`docs/theme-system.md`](docs/theme-system.md) | 三态明暗模式、View Transitions、防闪烁 | 改主题相关代码 |
-| [`docs/development.md`](docs/development.md) | 开发/构建/部署命令、pnpm 注意事项 | 跑命令、排查构建失败 |
-| [`docs/conventions.md`](docs/conventions.md) | Commit 规范、不提交的文件 | 提交代码 |
+| [`docs/tech-stack.md`](docs/tech-stack.md) | dependency list and choices, package manager | adding/removing deps, judging upgrades |
+| [`docs/routing.md`](docs/routing.md) | current route table, navigation conventions | adding pages, changing navigation |
+| [`docs/component-library.md`](docs/component-library.md) | **daisyUI + Inspira UI**, icon library limits | before writing any UI |
+| [`docs/styling-rules.md`](docs/styling-rules.md) | hard frontend style requirements | templates, class names, styling |
+| [`docs/theme-system.md`](docs/theme-system.md) | three-state theme, View Transitions, anti-flash | changing theme code |
+| [`docs/development.md`](docs/development.md) | dev/build/deploy commands, pnpm notes, oxfmt | running commands, build failures |
+| [`docs/conventions.md`](docs/conventions.md) | commit style, files kept out of the repo | committing code |
 
-最常踩的两条红线（细节见对应文档）：
-
-1. **先找现成组件，再考虑自己写**：daisyUI 有的用 daisyUI，动效/展示型组件看 `app/components/ui/` 里是否已有 Inspira UI 实现。详见 `docs/styling-rules.md`。
-2. **不要在 `app/components/ui/<name>/` 里放 `index.ts` 重导出同名组件**，会触发 `NUXT_B3011` 自动导入撞名。详见 `docs/structure.md`。
+All documentation and code comments in this repository are written in English.

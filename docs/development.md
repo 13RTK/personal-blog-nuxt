@@ -1,34 +1,34 @@
-# 开发、构建与部署
+# Development, build and deploy
 
-> 何时读：跑命令、改依赖、排查构建或部署失败时。
+> When to read: running commands, changing dependencies, or debugging a build/deploy failure.
 
 ```bash
-pnpm install      # postinstall 会执行 nuxt prepare
-pnpm dev          # 开发服务器
-pnpm build        # 产物在 dist/（cloudflare-pages preset）
+pnpm install      # postinstall runs nuxt prepare
+pnpm dev          # dev server
+pnpm build        # output in dist/ (cloudflare-pages preset)
 pnpm preview
-pnpm format       # oxfmt 格式化
-pnpm format:check # 只检查，不写入
+pnpm format       # format with oxfmt
+pnpm format:check # check only, no writes
 ```
 
-## 格式化（oxfmt）
+## Formatting (oxfmt)
 
-配置在 `.oxfmtrc.json`（由 `oxfmt --migrate=prettier` 从 `.prettierrc` 迁移而来，`printWidth` 沿用 80 以贴合既有代码）。
+Configured in `.oxfmtrc.json`, migrated from `.prettierrc` with `oxfmt --migrate=prettier`. `printWidth` stays at 80 to match the existing code.
 
-- **不要格式化 `pnpm-workspace.yaml`**：oxfmt 会把它当作 JSON 处理，删掉注释甚至丢掉 `minimumReleaseAge`。该文件已在 `ignorePatterns` 中显式排除（`**/*.yaml` 通配对它无效）。
-- Markdown、YAML 一律排除，避免文档表格被重排。
+- **Never format `pnpm-workspace.yaml`**: oxfmt treats it as JSON, strips the comments and even drops `minimumReleaseAge`. The file is excluded explicitly in `ignorePatterns` (the `**/*.yaml` glob does not match it).
+- Markdown and YAML are excluded entirely so documentation tables are not reflowed.
 
-## 部署
+## Deploy
 
-push 到 `main` → GitHub Actions（`.github/workflows/deploy-cloudflare-pages.yml`）→ `wrangler pages deploy dist`。
+Push to `main` → GitHub Actions (`.github/workflows/deploy-cloudflare-pages.yml`) → `wrangler pages deploy dist`.
 
-仓库 Secrets 需要 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`，缺失时部署步骤会失败（构建步骤仍会成功）。
+The repository needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; without them the deploy step fails while the build step still succeeds.
 
-## pnpm 注意事项
+## pnpm notes
 
-- **版本**：`packageManager` 为 `pnpm@12.23.0`（作者本机版本）。pnpm 12 的配置写在 `pnpm-workspace.yaml`，不再是 `.npmrc`。
-- **重新安装依赖用 `pnpm ci`**（= 先 clean 再按 frozen lockfile 安装）。需要重新生成 lockfile 时才用 `pnpm install`。
-- **不要用 `pnpm install --offline`。** 实测会先删掉 `node_modules` 再因 store 缺 tarball 而报错，等于把依赖装坏。
-- **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`**：pnpm 12 默认 `minimumReleaseAge: 1440`（24 小时内发布的新版本不安装）。当前策略是**回退版本**而不是放行：`pnpm-workspace.yaml` 的 `overrides` 把太新的传递依赖钉在窗口之外的版本，`vue` 在 `package.json` 中精确钉为 `3.5.46`。升级依赖后如果再次报错，需要重新核对并更新这些钉子（或临时设 `minimumReleaseAge: 0`）。CI 同样受此策略约束，配置文件必须一起提交。
-- `pnpm outdated` 需要可写的 store，必要时加 `--store-dir`。
-- 依赖改动后必须 `pnpm build` 验证，不要只看 `pnpm dev`。
+- **Version**: `packageManager` is `pnpm@12.23.0`. In pnpm 12, settings live in `pnpm-workspace.yaml`, not `.npmrc`.
+- **Reinstalling dependencies: use `pnpm ci`** (clean, then install from the frozen lockfile). Use `pnpm install` only when the lockfile needs to be regenerated.
+- **Do not use `pnpm install --offline`.** In practice it deletes `node_modules` first and then fails because the store is missing a tarball, leaving the project broken.
+- **`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`**: pnpm 12 defaults to `minimumReleaseAge: 1440` (nothing published in the last 24 hours is installed). The current policy is to **roll versions back** rather than exempt them: the `overrides` in `pnpm-workspace.yaml` pin too-new transitive dependencies outside the window, and `vue` is pinned to exactly `3.5.46` in `package.json`. After upgrading dependencies, re-check and update those pins if the error returns (or set `minimumReleaseAge: 0` temporarily). CI is subject to the same policy, so the config files must be committed together.
+- `pnpm outdated` needs a writable store; add `--store-dir` if necessary.
+- Always verify dependency changes with `pnpm build`, not just `pnpm dev`.
