@@ -3,11 +3,5 @@
   "editor.formatOnSave": true,
   "[vue]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
-  },
-  "[yaml]": {
-    "editor.formatOnSave": false
-  },
-  "[markdown]": {
-    "editor.formatOnSave": false
   }
 }

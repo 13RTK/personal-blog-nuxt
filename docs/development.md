@@ -17,12 +17,9 @@ Configured in `.oxfmtrc.json`, migrated from `.prettierrc` with `oxfmt --migrate
 
 Tailwind class sorting is enabled through `sortTailwindcss`, using `app/assets/css/main.css` as the stylesheet so daisyUI component classes are ordered correctly, and treating `cn`, `clsx`, `cva` and `twMerge` as class-holding functions.
 
-- **Never format `pnpm-workspace.yaml`**: oxfmt treats it as JSON, strips the comments and even drops `minimumReleaseAge`. The file is excluded explicitly in `ignorePatterns` (the `**/*.yaml` glob does not match it).
-- Markdown and YAML are excluded entirely so documentation tables are not reflowed.
-
 ## Editor setup
 
-`.vscode/settings.json` sets the Oxc extension (`oxc.oxc-vscode`) as the default formatter with format-on-save. YAML and Markdown keep format-on-save disabled on purpose: an editor save on `pnpm-workspace.yaml` would repeat the damage described above. `.vscode/extensions.json` recommends the Oxc and Vue (Volar) extensions.
+`.vscode/settings.json` sets the Oxc extension (`oxc.oxc-vscode`) as the default formatter with format-on-save. `.vscode/extensions.json` recommends the Oxc and Vue (Volar) extensions.
 
 The extension shells out to the locally installed `oxfmt` via `oxfmt --lsp`, so it only works after `pnpm install`.
 
