@@ -1,5 +1,5 @@
 <template>
-  <div class="navbar shadow-sm text-black dark:text-white">
+  <div class="navbar text-black dark:text-white">
     <!-- Start -->
     <div class="navbar-start">
       <div class="dropdown">
