@@ -15,3 +15,9 @@
     <Footer />
   </div>
 </template>
+
+<script setup lang="ts">
+const localeHead = useLocaleHead({ seo: false });
+
+useHead(() => ({ htmlAttrs: { lang: localeHead.value.htmlAttrs?.lang } }));
+</script>

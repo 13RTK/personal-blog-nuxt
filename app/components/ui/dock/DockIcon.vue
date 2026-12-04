@@ -1,7 +1,7 @@
 <template>
   <div
     ref="iconRef"
-    class="flex aspect-square w-fit cursor-pointer items-center justify-center rounded-full transition-all duration-200 ease-out"
+    class="flex aspect-square w-fit items-center justify-center rounded-full transition-all duration-200 ease-out"
     :style="{
       width: `${iconWidth}px`,
       height: `${iconWidth}px`,

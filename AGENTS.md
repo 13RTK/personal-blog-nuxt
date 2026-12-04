@@ -66,6 +66,6 @@ Read only what the task needs; do not read them all.
 | [`docs/styling-rules.md`](docs/styling-rules.md)         | hard frontend style requirements                | templates, class names, styling        |
 | [`docs/theme-system.md`](docs/theme-system.md)           | three-state theme, View Transitions, anti-flash | changing theme code                    |
 | [`docs/development.md`](docs/development.md)             | dev/build/deploy commands, pnpm notes, oxfmt    | running commands, build failures       |
-| [`docs/conventions.md`](docs/conventions.md)             | commit style, files kept out of the repo        | committing code                        |
+| [`docs/conventions.md`](docs/conventions.md)             | commit style, ignored files, and localized copy | committing code, editing site copy     |
 
 All documentation and code comments in this repository are written in English.

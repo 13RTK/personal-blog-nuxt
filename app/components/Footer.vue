@@ -4,7 +4,7 @@
   >
     <!-- Copyright -->
     <aside class="grid-flow-col items-center">
-      <p>Copyright © {{ new Date().getFullYear() }} - All right reserved</p>
+      <p>{{ $t('site.copyright', { year: new Date().getFullYear() }) }}</p>
     </aside>
     <nav class="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
       <!-- GitHub -->

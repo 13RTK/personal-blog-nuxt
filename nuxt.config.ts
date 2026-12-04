@@ -21,7 +21,17 @@ export default defineNuxtConfig({
       },
     ],
   },
-  modules: ['motion-v/nuxt', 'nuxt-toast'],
+  modules: ['motion-v/nuxt', 'nuxt-toast', '@nuxtjs/i18n'],
+  i18n: {
+    // Keep existing English URLs and serve Chinese pages under /zh.
+    defaultLocale: 'en',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    locales: [
+      { code: 'en', language: 'en', file: 'en.json' },
+      { code: 'zh', language: 'zh-CN', file: 'zh.json' },
+    ],
+  },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {

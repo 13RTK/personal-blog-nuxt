@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
 
 <template>
   <nav
-    aria-label="On this page"
+    :aria-label="$t('courses.onThisPage')"
     class="transition duration-500"
     :class="
       shown
@@ -113,7 +113,7 @@ onBeforeUnmount(() => {
     <p
       class="mb-4 text-xs font-semibold tracking-[0.18em] text-base-content/40 uppercase"
     >
-      On this page
+      {{ $t('courses.onThisPage') }}
     </p>
 
     <div class="relative">

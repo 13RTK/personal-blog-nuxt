@@ -1,0 +1,245 @@
+{
+  "site": {
+    "name": "Alex John 的博客",
+    "copyright": "版权所有 © {year}"
+  },
+  "navigation": {
+    "home": "首页",
+    "backHome": "返回首页",
+    "blogs": "博客",
+    "courses": "课程",
+    "contact": "联系",
+    "contactMe": "联系我",
+    "openMenu": "打开导航菜单",
+    "toggleTheme": "切换浅色和深色主题",
+    "switchLanguage": "切换到英文"
+  },
+  "home": {
+    "role": "全栈开发者、内容创作者",
+    "intro": "我是一名远程工作的全栈开发者和内容创作者，目前负责带领一个前端开发团队。",
+    "expertise": "我的工作涵盖前端开发、后端开发、SaaS 集成和云平台部署。",
+    "approach": "我擅长把想法变成成熟的产品，在快速验证原型的同时，保持代码清晰、易于维护。",
+    "courseIntro": "我持续为初学者制作免费课程。前端课程包括 {vueIntro}、{vueAdvanced}、{reactIntro}、{reactAdvanced}、{reactNative}、{next} 和 {angular}。后端、桌面开发和测试课程包括 {node}、{nest}、{electron}、{vitest} 和 {postgres}。",
+    "courseLinks": {
+      "vueIntro": "Vue 简明教程",
+      "vueAdvanced": "Vue 进阶教程",
+      "reactIntro": "React 简明教程",
+      "reactAdvanced": "React 进阶教程",
+      "node": "Node.js 简明教程"
+    },
+    "courses": "我的课程与视频",
+    "moreCourses": "探索更多课程"
+  },
+  "courses": {
+    "learningPath": "学习路线",
+    "howToStart": "如何开始",
+    "whereToStart": "你想从哪里开始？",
+    "allTracks": "所有方向",
+    "bilibiliChannel": "哔哩哔哩频道",
+    "roadmap": "全栈 JavaScript 学习路线",
+    "categories": "课程分类",
+    "courseUnit": "门课程",
+    "general": "通用",
+    "thisYear": "今年发布",
+    "watchOnBilibili": "在哔哩哔哩观看",
+    "showDetails": "查看《{title}》详情",
+    "hideDetails": "收起《{title}》详情",
+    "onThisPage": "本页目录",
+    "outro": "课程持续更新，最新列表见哔哩哔哩。",
+    "tags": {
+      "composition-api": "组合式 API",
+      "signals": "信号",
+      "deployment": "部署",
+      "desktop": "桌面应用"
+    },
+    "groups": {
+      "frontend": "前端",
+      "ui-libraries": "UI 组件库",
+      "backend": "后端",
+      "cross-platform": "跨平台",
+      "saas-baas": "SaaS / BaaS"
+    },
+    "startTracks": {
+      "frontend": "前端",
+      "backend": "后端",
+      "cross-platform": "跨平台",
+      "ui-libraries": "UI 组件库"
+    },
+    "levels": {
+      "beginner": "入门",
+      "advanced": "进阶",
+      "project": "实战",
+      "ui": "UI",
+      "database": "数据库",
+      "container": "容器",
+      "version-control": "版本控制",
+      "runtime": "运行时",
+      "framework": "框架",
+      "api": "API",
+      "baas": "BaaS"
+    }
+  },
+  "catalog": {
+    "vue-essentials": {
+      "title": "Vue 简明教程",
+      "description": "学习响应式、组件通信与组合式 API，打好 Vue 3 基础。"
+    },
+    "vue-advanced": {
+      "title": "Vue 进阶教程",
+      "description": "用路由、状态管理、Tailwind 和 Supabase 搭建可上线的学校管理系统。"
+    },
+    "vue-typescript": {
+      "description": "为 props、emits 和组合式函数添加类型，并用严格模式重构一个真实项目。"
+    },
+    "vue-vitest": {
+      "title": "Vitest + Vue 组件测试",
+      "description": "用 Vitest 和 Testing Library 测试 Vue 组件，学习挂载、断言和轻量测试配置。"
+    },
+    "react-essentials": {
+      "title": "React 简明教程",
+      "description": "2026 年重制版，学习组件、状态、副作用与 SWR 数据请求，最后部署一个天气应用。"
+    },
+    "react-advanced": {
+      "title": "React 进阶教程",
+      "description": "使用 React Router、Zustand、Jotai 和 TanStack Query 搭建完整的内容平台。"
+    },
+    "react-typescript": {
+      "description": "为 React DOM 事件添加类型，结合 Zod 和 Redux Toolkit 迁移真实项目。"
+    },
+    "vitest-react": {
+      "title": "Vitest + React 组件测试",
+      "description": "使用 Testing Library 渲染组件，为实际前端项目搭建轻量测试环境。"
+    },
+    "nextjs-essentials": {
+      "title": "Next.js 简明教程",
+      "description": "通过一个全栈项目学习服务端组件、流式渲染、Server Actions、Prisma 和 Better Auth。"
+    },
+    "angular-essentials": {
+      "title": "Angular 简明教程",
+      "description": "了解现代 Angular 的组件、样式、模板语法、依赖注入和信号。"
+    },
+    "ui-tailwind-elements": {
+      "description": "快速了解 Tailwind Elements 及其基于 Tailwind 的原生组件。"
+    },
+    "ui-shoelace": {
+      "description": "了解微软采用的 Shoelace，以及它是如何用 Web Components 实现跨框架组件的。"
+    },
+    "ui-stylex": {
+      "description": "了解 Facebook 内部使用的 CSS 库及其原子化样式和类型化 API。"
+    },
+    "ui-nutui": {
+      "description": "快速了解京东面向 Vue 开发的移动端组件库 NutUI。"
+    },
+    "ui-shadcn-ui": {
+      "description": "了解如何复制组件源码，并在项目中直接维护和定制它们。"
+    },
+    "ui-primeui": {
+      "description": "快速了解覆盖多个平台的 PrimeUI 组件库。"
+    },
+    "ui-layui": {
+      "description": "快速了解重新推出的 Layui，以及新版仍有待打磨的地方。"
+    },
+    "ui-ionic": {
+      "description": "快速了解如何用 Ionic 简化跨平台应用开发。"
+    },
+    "ui-flowbite": {
+      "description": "快速了解 Flowbite，以及它在常规前端组件之外还提供了哪些能力。"
+    },
+    "ui-preline": {
+      "description": "快速了解 Preline 和它提供的免费 ChatGPT 风格前端模板。"
+    },
+    "ui-tailwind-css": {
+      "description": "对比 Tailwind CSS v3 和 v4，了解主要变化与迁移方法。"
+    },
+    "ui-daisyui": {
+      "description": "初探 daisyUI v5，了解如何通过 Tailwind 类名使用现成组件。"
+    },
+    "ui-vant-ui": {
+      "description": "快速了解面向 Vue 的移动端组件库 Vant UI。"
+    },
+    "ui-equal-ui": {
+      "description": "快速了解简洁的 Vue 3 组件库 Equal UI。"
+    },
+    "ui-varlet": {
+      "description": "快速了解 Evan Young 推荐的 Vue 3 组件库 Varlet。"
+    },
+    "ui-quasar": {
+      "description": "快速了解 Vue 团队推荐的 Quasar。"
+    },
+    "ui-vuetify": {
+      "description": "如果你常用 Element UI，可以通过这节课快速了解 Vuetify。"
+    },
+    "ui-inspira-ui": {
+      "description": "快速了解面向 Vue 的 Inspira UI，看看它提供的动画与视觉组件。"
+    },
+    "ui-elastic-ui": {
+      "description": "快速了解 Elasticsearch 背后的设计系统 Elastic UI。"
+    },
+    "ui-mantine-ui": {
+      "description": "快速了解 Mantine UI，体验它流畅的 React 组件。"
+    },
+    "ui-actify": {
+      "description": "快速了解 Actify，一个风格类似 Vuetify 的 React 组件库。"
+    },
+    "ui-mamba-ui": {
+      "description": "快速了解 Mamba UI，看看如何灵活组合它的组件。"
+    },
+    "ui-keep-react": {
+      "description": "快速了解值得关注的 keep-react 组件库。"
+    },
+    "ui-semi-design": {
+      "description": "快速了解抖音开源的组件库与设计系统 Semi Design。"
+    },
+    "ui-material-ui": {
+      "description": "快速了解广泛使用的 React 组件库 Material UI。"
+    },
+    "ui-magic-ui": {
+      "description": "初探 Magic UI，了解它提供的 React 动画组件。"
+    },
+    "ui-chakra-ui": {
+      "description": "初探 Chakra UI v3。"
+    },
+    "ui-heroui": {
+      "description": "了解 HeroUI（原 NextUI）如何在灵活性和开发速度之间取得平衡。"
+    },
+    "git-essentials": {
+      "title": "Git 简明教程",
+      "description": "学习提交、分支与 GitHub Actions，把版本控制融入日常开发。"
+    },
+    "nodejs-essentials": {
+      "title": "Node.js 简明教程",
+      "description": "从文件读写和 HTTP 服务开始，结合 Express、数据库和 JWT，逐步搭建后端服务。"
+    },
+    "nodejs-typescript": {
+      "description": "学习 TypeScript 配置、运行工具、Express 和 Drizzle，为现有项目添加类型安全。"
+    },
+    "nestjs-essentials": {
+      "title": "NestJS 简明教程",
+      "description": "学习模块、依赖注入、控制器和服务，理解企业级应用的分层结构。"
+    },
+    "postgresql-quick-start": {
+      "title": "PostgreSQL 快速入门",
+      "description": "从表、索引和查询入手，学习关系型数据库的基础知识。"
+    },
+    "docker-essentials": {
+      "title": "Docker 简明教程",
+      "description": "学习镜像、容器和 Docker Compose，把本地服务打包为可部署产物。"
+    },
+    "react-native-essentials": {
+      "title": "React Native 简明教程",
+      "description": "学习 Expo Router、NativeWind、栈导航、标签页和列表渲染，用一套代码开发移动应用。"
+    },
+    "electron-essentials": {
+      "title": "Electron 简明教程",
+      "description": "了解脚手架选型、框架集成、窗口管理和自定义标题栏。"
+    },
+    "supabase-in-full": {
+      "title": "Supabase 完整教程",
+      "description": "用同一套服务集成数据库、身份验证、存储和实时订阅，让前端应用直接使用这些功能。"
+    },
+    "postgrest-quick-start": {
+      "title": "PostgREST 快速入门",
+      "description": "把 PostgreSQL 直接变成 REST API，省去一层后端服务。"
+    }
+  }
+}

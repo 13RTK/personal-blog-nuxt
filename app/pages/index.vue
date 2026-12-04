@@ -6,7 +6,7 @@
     <!-- Projects -->
     <section class="mt-10 sm:mt-14">
       <h2 class="mb-5 text-2xl font-medium text-gray-800 dark:text-neutral-200">
-        My courses/videos
+        {{ $t('home.courses') }}
       </h2>
 
       <!-- Courses Grid -->
@@ -14,3 +14,9 @@
     </section>
   </div>
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n();
+
+useHead(() => ({ title: t('site.name') }));
+</script>

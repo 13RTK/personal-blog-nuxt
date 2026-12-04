@@ -2,8 +2,8 @@
   <button
     type="button"
     class="rounded-full p-1 transition-colors hover:bg-black/5 sm:p-1.5 dark:hover:bg-white/10"
-    aria-label="Toggle light/dark mode"
-    title="Toggle light/dark mode"
+    :aria-label="$t('navigation.toggleTheme')"
+    :title="$t('navigation.toggleTheme')"
     @click="onToggle"
   >
     <span class="relative block h-7 w-7 overflow-hidden sm:h-10 sm:w-10">

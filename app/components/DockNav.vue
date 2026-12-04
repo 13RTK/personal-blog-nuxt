@@ -7,14 +7,19 @@
           <div
             class="-rotate-10 animate-bounce text-2xl font-black text-blue-600 dark:text-orange-400"
           >
-            Back Home
+            {{ $t('navigation.backHome') }}
           </div>
         </div>
-        <Icon
-          icon="ic:baseline-home"
-          class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
-          @click="() => $router.push('/')"
-        />
+        <NuxtLinkLocale
+          to="/"
+          :aria-label="$t('navigation.home')"
+          class="inline-flex cursor-pointer"
+        >
+          <Icon
+            icon="ic:baseline-home"
+            class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
+          />
+        </NuxtLinkLocale>
       </div>
     </UiDockIcon>
     <UiDockSeparator />
@@ -25,15 +30,19 @@
           <div
             class="-rotate-10 animate-bounce text-2xl font-black text-blue-600 dark:text-orange-400"
           >
-            Blogs
+            {{ $t('navigation.blogs') }}
           </div>
         </div>
-        <!-- TODO: Add link to blogs -->
-        <Icon
-          icon="ic:baseline-edit-note"
-          class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
-          @click="() => toast.info({ title: 'Coming soon' })"
-        />
+        <NuxtLinkLocale
+          to="/blogs"
+          :aria-label="$t('navigation.blogs')"
+          class="inline-flex cursor-pointer"
+        >
+          <Icon
+            icon="ic:baseline-edit-note"
+            class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
+          />
+        </NuxtLinkLocale>
       </div>
     </UiDockIcon>
     <UiDockSeparator />
@@ -44,14 +53,19 @@
           <div
             class="-rotate-10 animate-bounce text-2xl font-black text-blue-600 dark:text-orange-400"
           >
-            Courses
+            {{ $t('navigation.courses') }}
           </div>
         </div>
-        <Icon
-          icon="material-symbols:book-2"
-          class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
-          @click="() => $router.push('/courses')"
-        />
+        <NuxtLinkLocale
+          to="/courses"
+          :aria-label="$t('navigation.courses')"
+          class="inline-flex cursor-pointer"
+        >
+          <Icon
+            icon="material-symbols:book-2"
+            class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
+          />
+        </NuxtLinkLocale>
       </div>
     </UiDockIcon>
     <UiDockSeparator />
@@ -62,14 +76,19 @@
           <div
             class="-rotate-10 animate-bounce text-2xl font-black text-green-600 dark:text-orange-400"
           >
-            Contact
+            {{ $t('navigation.contact') }}
           </div>
         </div>
-        <Icon
-          icon="mdi:email"
-          class="text-4xl text-green-500 opacity-70 transition-colors hover:text-orange-500 dark:text-green-200 dark:hover:text-orange-400"
-          @click="() => toast.info({ title: 'Coming soon' })"
-        />
+        <NuxtLinkLocale
+          to="/contact"
+          :aria-label="$t('navigation.contact')"
+          class="inline-flex cursor-pointer"
+        >
+          <Icon
+            icon="mdi:email"
+            class="text-4xl text-green-500 opacity-70 transition-colors hover:text-orange-500 dark:text-green-200 dark:hover:text-orange-400"
+          />
+        </NuxtLinkLocale>
       </div>
     </UiDockIcon>
   </UiDock>
@@ -77,6 +96,4 @@
 
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
-
-const toast = useToast();
 </script>

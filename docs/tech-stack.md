@@ -6,6 +6,7 @@
 | --------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Framework             | Nuxt `^4.7.1` / Vue `3.5.46`                    | SSR by default, `nitro.preset = 'cloudflare-pages'`                                                     |
 | Routing               | `vue-router` `^4.5.1`                           | generated from Nuxt file routes, never hand-written                                                     |
+| Internationalization  | `@nuxtjs/i18n` `^10.8.0`                        | English and Simplified Chinese messages in `i18n/locales/`                                              |
 | **Style base**        | **Tailwind CSS `^4.3.5`** + `@tailwindcss/vite` | no `tailwind.config.js`; all config lives in CSS                                                        |
 | **Component library** | **daisyUI `^5.8.3`**                            | loaded via `@plugin "daisyui";`, see `app/assets/css/main.css`                                          |
 | UI components         | `app/components/ui/**`                          | **local source** components from **Inspira UI** (a shadcn-vue based Vue library), not an npm dependency |

@@ -13,12 +13,12 @@
         <span
           class="badge badge-outline text-sm badge-lg tracking-[0.25em] text-slate-700 uppercase sm:text-base dark:text-slate-200"
         >
-          Learning path
+          {{ $t('courses.learningPath') }}
         </span>
         <h1
           class="text-6xl font-bold text-slate-950 sm:text-8xl lg:text-9xl dark:text-white"
         >
-          Courses
+          {{ $t('navigation.courses') }}
         </h1>
 
         <!-- The tracks are independent entry points, so they are not chained -->
@@ -45,7 +45,7 @@
                     )
                   "
                 />
-                {{ group.name }}
+                {{ $t(`courses.groups.${group.id}`) }}
                 <span class="font-mono text-sm opacity-40">
                   {{ group.courses.length }}
                 </span>
@@ -62,17 +62,14 @@
               class="h-12 px-8 text-base sm:h-14 sm:text-lg"
               @click="startOpen = true"
             >
-              How to start
+              {{ $t('courses.howToStart') }}
             </RainbowButton>
 
             <AnimatedModalBody>
               <AnimatedModalContent>
                 <h2 class="text-2xl font-semibold sm:text-3xl">
-                  Where do you want to start?
+                  {{ $t('courses.whereToStart') }}
                 </h2>
-                <p class="mt-2 text-sm text-base-content/60 sm:text-base">
-                  Pick a track, then a topic inside it.
-                </p>
 
                 <div class="mt-6">
                   <!-- Level 1: tracks -->
@@ -94,15 +91,8 @@
                           :class="track.accent"
                         />
                       </span>
-                      <span class="min-w-0 flex-1">
-                        <span class="block font-semibold">
-                          {{ track.label }}
-                        </span>
-                        <span
-                          class="block truncate text-xs text-base-content/50"
-                        >
-                          {{ track.desc }}
-                        </span>
+                      <span class="flex-1 font-semibold">
+                        {{ $t(`courses.startTracks.${track.id}`) }}
                       </span>
                       <span class="font-mono text-xs text-base-content/40">
                         {{ track.count }}
@@ -127,7 +117,7 @@
                         @click="selectedTrack = null"
                       >
                         <Icon icon="mdi:chevron-left" class="text-lg" />
-                        All tracks
+                        {{ $t('courses.allTracks') }}
                       </button>
                       <span
                         class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold"
@@ -137,7 +127,7 @@
                           class="text-base"
                           :class="activeTrack.accent"
                         />
-                        {{ activeTrack.label }}
+                        {{ $t(`courses.startTracks.${activeTrack.id}`) }}
                       </span>
                     </div>
                     <button
@@ -167,7 +157,7 @@
             class="btn btn-ghost text-base text-slate-700 btn-lg sm:text-lg dark:text-slate-200"
           >
             <Icon icon="mdi:open-in-new" class="text-lg" />
-            Bilibili channel
+            {{ $t('courses.bilibiliChannel') }}
           </NuxtLink>
         </div>
       </Motion>
@@ -195,7 +185,7 @@
           </div>
           <div class="min-w-0">
             <h2 class="truncate text-lg font-semibold sm:text-xl">
-              {{ roadmap.title }}
+              {{ $t('courses.roadmap') }}
             </h2>
             <span class="font-mono text-sm text-base-content/40">
               {{ roadmap.year }}
@@ -217,7 +207,7 @@
             : 'lg:pointer-events-auto lg:opacity-100'
         "
         class="sticky tabs-box z-40 tabs w-full overflow-x-auto bg-base-100/80 backdrop-blur transition-opacity duration-300"
-        aria-label="Course categories"
+        :aria-label="$t('courses.categories')"
       >
         <NuxtLink
           v-for="group in courseGroups"
@@ -226,7 +216,7 @@
           class="tab gap-1.5 text-sm whitespace-nowrap sm:text-base"
         >
           <Icon :icon="group.icon" class="text-base sm:text-lg" />
-          {{ group.name }}
+          {{ $t(`courses.groups.${group.id}`) }}
         </NuxtLink>
       </nav>
 
@@ -262,7 +252,7 @@
                     <span class="font-mono text-base text-base-content/40">
                       0{{ groupIndex + 1 }}
                     </span>
-                    {{ group.name }}
+                    {{ $t(`courses.groups.${group.id}`) }}
                   </h2>
                 </div>
               </div>
@@ -272,7 +262,7 @@
                 <span class="font-mono text-base-content/80">
                   {{ group.courses.length }}
                 </span>
-                {{ group.courses.length === 1 ? 'course' : 'courses' }}
+                {{ $t('courses.courseUnit', group.courses.length) }}
               </span>
             </header>
 
@@ -319,7 +309,7 @@
                   />
                 </span>
                 <span class="text-sm font-semibold tracking-wide sm:text-base">
-                  {{ sectionFramework(section) }}
+                  {{ sectionLabel(section) }}
                 </span>
                 <span class="font-mono text-xs text-base-content/40">
                   {{ String(section.courses.length).padStart(2, '0') }}
@@ -346,7 +336,7 @@
                     <div class="relative h-full w-full bg-slate-900 text-white">
                       <AppleBlurImage
                         :src="course.cover"
-                        :alt="course.title"
+                        :alt="courseText(course, 'title')"
                         class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
 
@@ -366,7 +356,7 @@
                             textShadow: '0 1px 2px rgb(0 0 0 / 0.25)',
                           }"
                         >
-                          {{ course.level }}
+                          {{ levelLabel(course.level) }}
                         </span>
                         <span
                           v-if="course.year === currentYear"
@@ -385,7 +375,7 @@
                               class="relative inline-flex size-2 rounded-full bg-white"
                             />
                           </span>
-                          THIS YEAR
+                          {{ $t('courses.thisYear') }}
                         </span>
                         <span
                           v-else
@@ -401,7 +391,7 @@
                         <h3
                           class="line-clamp-2 text-base leading-snug font-semibold [text-shadow:0_1px_3px_rgb(0_0_0/0.6)] @sm:text-lg @2xl:text-2xl"
                         >
-                          {{ course.title }}
+                          {{ courseText(course, 'title') }}
                         </h3>
                       </div>
                     </div>
@@ -422,7 +412,7 @@
                           class="relative flex items-center justify-between gap-2"
                         >
                           <span
-                            class="font-mono text-[10px] tracking-widest text-base-content/40 @sm:text-xs"
+                            class="font-mono text-xs tracking-widest text-base-content/40 @sm:text-sm"
                           >
                             {{ String(index + 1).padStart(2, '0') }} /
                             {{
@@ -430,26 +420,26 @@
                             }}
                           </span>
                           <span
-                            class="rounded-full border px-1.5 py-0.5 text-[9px] font-medium tracking-[0.1em] uppercase @sm:text-[10px]"
+                            class="rounded-full border px-1.5 py-0.5 text-[10px] font-medium tracking-[0.1em] uppercase @sm:text-xs"
                             :style="{
                               backgroundColor: `color-mix(in oklab, ${levelColor(course.level)} 12%, transparent)`,
                               borderColor: `color-mix(in oklab, ${levelColor(course.level)} 34%, transparent)`,
                               color: levelColor(course.level),
                             }"
                           >
-                            {{ course.level }}
+                            {{ levelLabel(course.level) }}
                           </span>
                         </div>
 
                         <h3
-                          class="relative line-clamp-2 text-sm leading-snug font-semibold @sm:text-base @lg:text-xl @2xl:text-2xl"
+                          class="relative line-clamp-2 text-base leading-snug font-semibold @sm:text-lg @lg:text-2xl @2xl:text-[1.625rem]"
                         >
-                          {{ course.title }}
+                          {{ courseText(course, 'title') }}
                         </h3>
                         <p
-                          class="relative line-clamp-2 text-[11px] leading-relaxed text-base-content/60 @sm:text-xs @lg:text-base @2xl:text-lg"
+                          class="relative line-clamp-2 text-xs leading-relaxed text-base-content/60 @sm:text-sm @lg:text-lg @2xl:text-xl"
                         >
-                          {{ course.description }}
+                          {{ courseText(course, 'description') }}
                         </p>
 
                         <div
@@ -458,14 +448,14 @@
                           <span
                             v-for="tag in course.tags"
                             :key="tag"
-                            class="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0 text-[9px] font-medium whitespace-nowrap text-base-content/80 @sm:text-[10px] @lg:gap-1.5 @lg:px-2 @lg:py-0.5 @lg:text-sm @2xl:text-sm"
+                            class="inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0 text-[10px] font-medium whitespace-nowrap text-base-content/80 @sm:text-xs @lg:gap-1.5 @lg:px-2 @lg:py-0.5 @lg:text-base/5"
                             :style="tagStyle(tag)"
                           >
                             <span
                               class="size-1 rounded-full"
                               :style="{ backgroundColor: tagColor(tag) }"
                             />
-                            {{ tag }}
+                            {{ tagLabel(tag) }}
                           </span>
                         </div>
 
@@ -474,12 +464,12 @@
                           target="_blank"
                           :class="
                             cn(
-                              'relative mr-10 inline-flex items-center gap-1 text-[11px] font-medium lg:mr-0 @sm:text-xs @lg:text-base @2xl:text-lg',
+                              'relative mr-10 inline-flex items-center gap-1 text-xs font-medium lg:mr-0 @sm:text-sm @lg:text-lg @2xl:text-xl',
                               group.accent,
                             )
                           "
                         >
-                          Watch on Bilibili
+                          {{ $t('courses.watchOnBilibili') }}
                           <Icon icon="mdi:arrow-top-right" class="text-xs" />
                         </NuxtLink>
                       </div>
@@ -493,8 +483,12 @@
                     class="absolute right-3 bottom-3 z-50 flex size-8 items-center justify-center rounded-full bg-slate-950/70 text-white/80 ring-1 ring-white/15 backdrop-blur transition active:scale-95 lg:hidden"
                     :aria-label="
                       flippedCards.has(course.link)
-                        ? `Hide details for ${course.title}`
-                        : `Show details for ${course.title}`
+                        ? $t('courses.hideDetails', {
+                            title: courseText(course, 'title'),
+                          })
+                        : $t('courses.showDetails', {
+                            title: courseText(course, 'title'),
+                          })
                     "
                     @click="toggleFlip(course.link)"
                   >
@@ -520,7 +514,7 @@
       <!-- Outro -->
       <div class="mt-16 flex flex-col items-center gap-3 text-center">
         <p class="text-sm text-base-content/60 sm:text-base">
-          Courses keep growing - the latest list lives on Bilibili.
+          {{ $t('courses.outro') }}
         </p>
         <div class="flex flex-wrap justify-center gap-2">
           <NuxtLink
@@ -564,6 +558,31 @@ import {
   type CourseGroup,
 } from '~/data/courses';
 
+const { t, te } = useI18n();
+
+useHead(() => ({ title: t('navigation.courses') }));
+
+function courseText(course: Course, field: 'title' | 'description') {
+  const slug = course.cover
+    .split('/')
+    .pop()
+    ?.replace(/\.[^.]+$/, '');
+  const key = `catalog.${slug}.${field}`;
+  return te(key) ? t(key) : course[field];
+}
+
+function levelLabel(level: Course['level']) {
+  return t(`courses.levels.${level.toLowerCase().replace(' ', '-')}`);
+}
+
+function tagLabel(tag: string) {
+  const key =
+    tag === 'General'
+      ? 'courses.general'
+      : `courses.tags.${tag.toLowerCase().replaceAll(' ', '-')}`;
+  return te(key) ? t(key) : tag;
+}
+
 // Courses published this year are highlighted in the card header.
 const currentYear = new Date().getFullYear();
 
@@ -584,22 +603,14 @@ function toggleFlip(link: string) {
 const startOpen = ref(false);
 
 const startTracks = [
-  { id: 'frontend', label: 'Frontend', desc: 'Vue, React, Angular' },
-  { id: 'backend', label: 'Backend', desc: 'Node, databases, containers' },
-  {
-    id: 'cross-platform',
-    label: 'Cross Platform',
-    desc: 'React Native, Electron, Expo',
-  },
-  {
-    id: 'ui-libraries',
-    label: 'UI Lib',
-    desc: 'Component libraries and design',
-  },
-].map((track) => {
-  const group = courseGroups.find((item) => item.id === track.id);
+  'frontend',
+  'backend',
+  'cross-platform',
+  'ui-libraries',
+].map((id) => {
+  const group = courseGroups.find((item) => item.id === id);
   return {
-    ...track,
+    id,
     icon: group?.icon ?? 'mdi:widgets-outline',
     accent: group?.accent ?? 'text-primary',
     accentBg: group?.accentBg ?? 'bg-primary/10',
@@ -631,7 +642,7 @@ function topicsOf(id: string) {
     .filter((section) => section.frameworks.length > 0)
     .map((section) => ({
       id: sectionAnchor(group, section),
-      label: sectionFramework(section) ?? group.name,
+      label: sectionLabel(section) ?? t(`courses.groups.${group.id}`),
       count: section.courses.length,
     }));
 }
@@ -788,6 +799,11 @@ function sectionFramework(section: CourseSection) {
   return section.family ?? section.frameworks[0];
 }
 
+function sectionLabel(section: CourseSection) {
+  const framework = sectionFramework(section);
+  return framework === 'General' ? t('courses.general') : framework;
+}
+
 // Anchors for the table of contents, one per framework section.
 function sectionAnchor(group: CourseGroup, section: CourseSection) {
   const label = sectionFramework(section) ?? 'all';
@@ -797,7 +813,7 @@ function sectionAnchor(group: CourseGroup, section: CourseSection) {
 const tocGroups = computed(() =>
   courseGroups.map((group) => ({
     id: group.id,
-    label: group.name,
+    label: t(`courses.groups.${group.id}`),
     icon: group.icon,
     color: group.beamFrom,
     count: group.courses.length,
@@ -805,7 +821,7 @@ const tocGroups = computed(() =>
       .filter((section) => section.frameworks.length > 0)
       .map((section) => ({
         id: sectionAnchor(group, section),
-        label: sectionFramework(section) ?? group.name,
+        label: sectionLabel(section) ?? t(`courses.groups.${group.id}`),
         count: section.courses.length,
       })),
   })),

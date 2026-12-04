@@ -36,8 +36,10 @@ import more from '/imgs/more.svg';
 // Logos drawn in black (or `currentColor`, which resolves to black inside an
 // <img>) disappear on the dark background, so they are inverted in dark mode.
 const darkLogos = new Set([nextjs, shadcn, expo]);
+const { t } = useI18n();
+const localePath = useLocalePath();
 
-const cards = [
+const courses = [
   {
     logo: vue,
     link: 'https://www.bilibili.com/video/BV1NNrvYQERH/',
@@ -128,10 +130,14 @@ const cards = [
     link: 'https://www.bilibili.com/video/BV1vxcweoEJS/',
     desc: 'Docker',
   },
+];
+
+const cards = computed(() => [
+  ...courses,
   {
     logo: more,
-    link: '/courses',
-    desc: 'Explore more courses',
+    link: localePath('/courses'),
+    desc: t('home.moreCourses'),
   },
-];
+]);
 </script>

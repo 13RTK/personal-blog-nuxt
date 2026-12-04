@@ -1,3 +1,9 @@
 <template>
-  <h1>blogs</h1>
+  <BuildingPage />
 </template>
+
+<script setup lang="ts">
+const { t } = useI18n();
+
+useHead(() => ({ title: t('navigation.blogs') }));
+</script>

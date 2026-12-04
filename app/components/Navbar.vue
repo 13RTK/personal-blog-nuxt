@@ -3,7 +3,12 @@
     <!-- Start -->
     <div class="navbar-start">
       <div class="dropdown">
-        <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <div
+          tabindex="0"
+          role="button"
+          :aria-label="$t('navigation.openMenu')"
+          class="btn btn-ghost lg:hidden"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             class="h-5 w-5"
@@ -22,39 +27,34 @@
         <ul
           tabindex="0"
           class="dropdown-content menu z-1 mt-3 w-52 menu-sm rounded-box bg-white p-2 text-black shadow dark:bg-black dark:text-white"
+          @click="closeMenu"
         >
           <li>
-            <NuxtLink to="/">Home</NuxtLink>
+            <NuxtLinkLocale to="/">{{ $t('navigation.home') }}</NuxtLinkLocale>
           </li>
           <li>
-            <a
-              @click="
-                () =>
-                  toast.info({ title: 'Coming soon', position: 'topCenter' })
-              "
-              >Blogs</a
-            >
+            <NuxtLinkLocale to="/blogs">{{
+              $t('navigation.blogs')
+            }}</NuxtLinkLocale>
           </li>
           <li>
-            <NuxtLink to="/courses">Courses</NuxtLink>
+            <NuxtLinkLocale to="/courses">{{
+              $t('navigation.courses')
+            }}</NuxtLinkLocale>
           </li>
           <li>
-            <a
-              @click="
-                () =>
-                  toast.info({ title: 'Coming soon', position: 'topCenter' })
-              "
-              >Contact Me</a
-            >
+            <NuxtLinkLocale to="/contact">{{
+              $t('navigation.contactMe')
+            }}</NuxtLinkLocale>
           </li>
         </ul>
       </div>
-      <NuxtLink
+      <NuxtLinkLocale
         to="/"
         class="inline-flex items-center bg-gradient-to-r from-cyan-300 to-pink-500 bg-clip-text px-3 py-1 text-sm font-semibold text-transparent sm:text-3xl"
       >
-        Alex John'Blog</NuxtLink
-      >
+        {{ $t('site.name') }}
+      </NuxtLinkLocale>
     </div>
 
     <!-- Nav -->
@@ -63,12 +63,21 @@
     </div>
 
     <!-- End -->
-    <div class="navbar-end">
+    <div class="navbar-end gap-1 sm:gap-2">
+      <LanguageSwitch />
       <ThemeSwap />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const toast = useToast();
+function closeMenu(event: MouseEvent) {
+  if (
+    event.target instanceof Element &&
+    event.target.closest('a') &&
+    document.activeElement instanceof HTMLElement
+  ) {
+    document.activeElement.blur();
+  }
+}
 </script>
