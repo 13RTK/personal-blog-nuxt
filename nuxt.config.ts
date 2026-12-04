@@ -23,7 +23,27 @@ export default defineNuxtConfig({
   },
   modules: ['motion-v/nuxt', 'nuxt-toast'],
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/png',
+          href: '/favicon.png',
+          sizes: '64x64',
+        },
+        {
+          rel: 'icon',
+          type: 'image/x-icon',
+          href: '/favicon.ico',
+          sizes: 'any',
+        },
+        {
+          rel: 'apple-touch-icon',
+          href: '/apple-touch-icon.png',
+          sizes: '180x180',
+        },
+      ],
       script: [
         {
           // Applied before first paint to avoid a light/dark flash.

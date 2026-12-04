@@ -47,11 +47,10 @@
             Courses
           </div>
         </div>
-        <!-- TODO: Add link to courses -->
         <Icon
           icon="material-symbols:book-2"
           class="text-4xl text-blue-500 opacity-70 transition-opacity group-hover:text-orange-500 dark:text-blue-200"
-          @click="() => toast.info({ title: 'Coming soon' })"
+          @click="() => $router.push('/courses')"
         />
       </div>
     </UiDockIcon>

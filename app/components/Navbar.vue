@@ -36,13 +36,7 @@
             >
           </li>
           <li>
-            <a
-              @click="
-                () =>
-                  toast.info({ title: 'Coming soon', position: 'topCenter' })
-              "
-              >Courses</a
-            >
+            <NuxtLink to="/courses">Courses</NuxtLink>
           </li>
           <li>
             <a

@@ -64,7 +64,7 @@ const props = withDefaults(defineProps<Props>(), {
 function adjacentCardItems(i: number): HTMLElement[] {
   return [i - 1, i + 1, i - 4, i + 4]
     .filter((index) => {
-      if (index < 0 || index > 15) return false;
+      if (index < 0 || index >= props.cards.length) return false;
       if (i % 4 === 0 && index === i - 1) return false;
       if (i % 4 === 3 && index === i + 1) return false;
       return true;

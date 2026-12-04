@@ -1,15 +1,15 @@
 <template>
   <button
     type="button"
-    class="rounded-full p-1.5 transition-colors hover:bg-black/5 dark:hover:bg-white/10"
+    class="rounded-full p-1 transition-colors hover:bg-black/5 sm:p-1.5 dark:hover:bg-white/10"
     aria-label="Toggle light/dark mode"
     title="Toggle light/dark mode"
     @click="onToggle"
   >
-    <span class="relative block h-10 w-10 overflow-hidden">
+    <span class="relative block h-7 w-7 overflow-hidden sm:h-10 sm:w-10">
       <!-- system: shown in follow-system mode -->
       <svg
-        class="theme-icon theme-icon-system h-10 w-10"
+        class="theme-icon theme-icon-system h-7 w-7 sm:h-10 sm:w-10"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="none"
@@ -25,7 +25,7 @@
 
       <!-- sun: shown in light mode -->
       <svg
-        class="theme-icon theme-icon-light h-10 w-10 fill-current"
+        class="theme-icon theme-icon-light h-7 w-7 fill-current sm:h-10 sm:w-10"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
       >
@@ -36,7 +36,7 @@
 
       <!-- moon: shown in dark mode -->
       <svg
-        class="theme-icon theme-icon-dark h-10 w-10 fill-current"
+        class="theme-icon theme-icon-dark h-7 w-7 fill-current sm:h-10 sm:w-10"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
       >

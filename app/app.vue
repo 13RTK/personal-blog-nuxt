@@ -2,6 +2,7 @@
   <div class="h-full w-full bg-white dark:bg-gray-800">
     <!-- TODO: Refactor Navbar -->
     <nav
+      data-navbar
       class="navbar sticky top-0 z-50 w-full bg-white/30 text-black shadow-sm backdrop-blur-lg backdrop-filter dark:bg-black/30 dark:text-white"
     >
       <Navbar />

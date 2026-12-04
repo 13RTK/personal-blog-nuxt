@@ -16,7 +16,7 @@ Component list: https://daisyui.com/components/
 
 https://inspira-ui.com
 
-`AuroraBackground`, `Dock` (`DockIcon` / `DockSeparator`), `AnimateGrid`, `LinkPreview`, `ExpandableGallery` and others come from it.
+`AuroraBackground`, `Dock` (`DockIcon` / `DockSeparator`), `AnimateGrid`, `LinkPreview`, `ExpandableGallery`, `BorderBeam`, `CardSpotlight` and others come from it.
 
 It is not an npm package: components are pulled from the registry into `app/components/ui/` with the shadcn-vue CLI, so the source can be edited directly. `components.json` configures that CLI (aliases `@/components`, `@/lib`, `@/components/ui`). Before editing a component, check whether anything else references it.
 

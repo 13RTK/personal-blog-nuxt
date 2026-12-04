@@ -18,11 +18,14 @@ personal-blog-nuxt/
 │   │       ├── Spinner.vue
 │   │       ├── animate-grid/AnimateGrid.vue
 │   │       ├── aurora-background/AuroraBackground.vue
+│   │       ├── border-beam/BorderBeam.vue        # animated 1px border segment (Inspira UI)
+│   │       ├── card-spotlight/CardSpotlight.vue  # pointer-following radial glow (Inspira UI)
 │   │       ├── dock/              # Dock.vue / DockIcon.vue / DockSeparator.vue / types.ts / injectionKeys.ts
 │   │       ├── expandable-gallery/ExpandableGallery.vue
 │   │       ├── home/              # Profile / CourseGrid / CourseGallery / Paragraph / SocialLinks
 │   │       └── link-preview/LinkPreview.vue
 │   ├── composables/useTheme.ts    # three-state theme: applyMode / nextMode / previewMode / isDark
+│   ├── data/courses.ts           # course catalog source: courseGroups (by track, in learning order) + roadmap
 │   ├── lib/utils.ts              # cn() = twMerge(clsx(...))
 │   ├── pages/                    # file-based routing
 │   └── plugins/theme.client.ts    # client-side theme init + prefers-color-scheme listener

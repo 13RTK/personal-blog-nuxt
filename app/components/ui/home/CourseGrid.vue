@@ -2,7 +2,11 @@
   <div class="my-2 flex w-full items-center justify-center">
     <UiAnimateGrid :cards>
       <template #logo="{ logo }">
-        <img class="logo mx-auto h-10 w-auto" :src="logo" />
+        <img
+          class="logo mx-auto h-10 w-10 object-contain"
+          :class="darkLogos.has(logo) && 'dark:invert'"
+          :src="logo"
+        />
       </template>
     </UiAnimateGrid>
   </div>
@@ -11,7 +15,14 @@
 <script lang="ts" setup>
 import vue from '/imgs/vue.svg';
 import react from '/imgs/react.svg';
+import expo from '/imgs/expo.svg';
+import nextjs from '/imgs/nextjs.svg';
+import angular from '/imgs/angular.svg';
 import nodejs from '/imgs/nodejs.svg';
+import nestjs from '/imgs/nestjs.svg';
+import electron from '/imgs/electron.svg';
+import vitest from '/imgs/vitest.svg';
+import postgresql from '/imgs/postgresql.svg';
 import git from '/imgs/git.svg';
 import gitee from '/imgs/gitee.svg';
 import supabase from '/imgs/supabase.svg';
@@ -19,8 +30,12 @@ import shadcn from '/imgs/shadcn.svg';
 import materialui from '/imgs/materialui.svg';
 import daisyui from '/imgs/daisyui.svg';
 import shoelace from '/imgs/shoelace.svg';
-import docker from '/imgs/docker.svg';
+import docker from '/imgs/docker-mark.svg';
 import more from '/imgs/more.svg';
+
+// Logos drawn in black (or `currentColor`, which resolves to black inside an
+// <img>) disappear on the dark background, so they are inverted in dark mode.
+const darkLogos = new Set([nextjs, shadcn, expo]);
 
 const cards = [
   {
@@ -30,13 +45,48 @@ const cards = [
   },
   {
     logo: react,
-    link: 'https://www.bilibili.com/video/BV1qK421x79b/',
+    link: 'https://www.bilibili.com/video/BV1jPvDBxE1C/',
     desc: 'React',
+  },
+  {
+    logo: expo,
+    link: 'https://www.bilibili.com/video/BV1Y38w6BEGY/',
+    desc: 'React Native',
+  },
+  {
+    logo: nextjs,
+    link: 'https://www.bilibili.com/video/BV1d77C6hEdy/',
+    desc: 'Next.js',
+  },
+  {
+    logo: angular,
+    link: 'https://www.bilibili.com/video/BV1ZDpJzbELS/',
+    desc: 'Angular',
   },
   {
     logo: nodejs,
     link: 'https://www.bilibili.com/video/BV1GCoBY7ES3',
     desc: 'NodeJS',
+  },
+  {
+    logo: nestjs,
+    link: 'https://www.bilibili.com/video/BV1DbcMzbEkw/',
+    desc: 'NestJS',
+  },
+  {
+    logo: electron,
+    link: 'https://www.bilibili.com/video/BV1gMpE6FEG7/',
+    desc: 'Electron',
+  },
+  {
+    logo: vitest,
+    link: 'https://www.bilibili.com/video/BV1DoCiBwEit/',
+    desc: 'Vitest',
+  },
+  {
+    logo: postgresql,
+    link: 'https://www.bilibili.com/video/BV1MrKpzLE2t/',
+    desc: 'PostgreSQL',
   },
   {
     logo: git,
