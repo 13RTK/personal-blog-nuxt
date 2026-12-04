@@ -595,7 +595,17 @@ export const courseGroups: CourseGroup[] = [
         cover: '/imgs/courses/supabase-in-full.jpg',
         level: 'BaaS',
         year: 2024,
-        tags: ['Supabase', 'BaaS'],
+        tags: ['Supabase', 'BaaS', 'Database'],
+      },
+      {
+        title: 'Convex Quick Start',
+        description:
+          'A reactive backend you never deploy: schema, queries, mutations and live subscriptions.',
+        link: 'https://www.bilibili.com/video/BV1oaGX65ED6/',
+        cover: '/imgs/courses/convex-quick-start.jpg',
+        level: 'BaaS',
+        year: 2026,
+        tags: ['Convex', 'BaaS', 'Database'],
       },
       {
         title: 'PostgREST Quick Start',
@@ -605,7 +615,7 @@ export const courseGroups: CourseGroup[] = [
         cover: '/imgs/courses/postgrest-quick-start.jpg',
         level: 'API',
         year: 2025,
-        tags: ['PostgREST', 'PostgreSQL'],
+        tags: ['PostgREST', 'PostgreSQL', 'Database'],
       },
     ],
   },

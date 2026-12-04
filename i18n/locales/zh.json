@@ -50,7 +50,8 @@
       "composition-api": "组合式 API",
       "signals": "信号",
       "deployment": "部署",
-      "desktop": "桌面应用"
+      "desktop": "桌面应用",
+      "database": "数据库"
     },
     "groups": {
       "frontend": "前端",
