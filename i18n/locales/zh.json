@@ -18,7 +18,10 @@
     "readingTime": "{minutes} 分钟阅读",
     "english": "英文",
     "readOnMedium": "在 Medium 阅读",
-    "vitestBrowserModeSummary": "在真实浏览器中运行 Vitest，看看使用 matchMedia 和 ResizeObserver 这类 API 的组件测试如何变得更简单。"
+    "rssSubscribe": "RSS 订阅",
+    "summaries": {
+      "vitest": "在真实浏览器中运行 Vitest，看看使用 matchMedia 和 ResizeObserver 这类 API 的组件测试如何变得更简单。"
+    }
   },
   "home": {
     "role": "全栈开发者、内容创作者",
@@ -50,7 +53,9 @@
       "signals": "信号",
       "deployment": "部署",
       "desktop": "桌面应用",
-      "database": "数据库"
+      "database": "数据库",
+      "di": "依赖注入",
+      "ioc": "控制反转"
     },
     "groups": {
       "frontend": "前端",
@@ -89,6 +94,7 @@
       "description": "用路由、状态管理、Tailwind 和 Supabase 搭建可上线的学校管理系统。"
     },
     "vue-typescript": {
+      "title": "Vue 与 TypeScript",
       "description": "为 props、emits 和组合式函数添加类型，并用严格模式重构一个真实项目。"
     },
     "vue-vitest": {
@@ -104,6 +110,7 @@
       "description": "使用 React Router、Zustand、Jotai 和 TanStack Query 搭建完整的内容平台。"
     },
     "react-typescript": {
+      "title": "React 与 TypeScript",
       "description": "为 React DOM 事件添加类型，结合 Zod 和 Redux Toolkit 迁移真实项目。"
     },
     "vitest-react": {
@@ -211,6 +218,7 @@
       "description": "从文件读写和 HTTP 服务开始，结合 Express、数据库和 JWT，逐步搭建后端服务。"
     },
     "nodejs-typescript": {
+      "title": "Node.js 与 TypeScript",
       "description": "学习 TypeScript 配置、运行工具、Express 和 Drizzle，为现有项目添加类型安全。"
     },
     "nestjs-essentials": {
@@ -236,6 +244,10 @@
     "supabase-in-full": {
       "title": "Supabase 完整教程",
       "description": "用同一套服务集成数据库、身份验证、存储和实时订阅，让前端应用直接使用这些功能。"
+    },
+    "convex-quick-start": {
+      "title": "Convex 快速入门",
+      "description": "了解数据模型、查询、写入和实时订阅，用 Convex 搭建响应式后端。"
     },
     "postgrest-quick-start": {
       "title": "PostgREST 快速入门",

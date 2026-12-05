@@ -3,29 +3,43 @@
     aria-labelledby="blogs-heading"
     class="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16"
   >
-    <h1
-      id="blogs-heading"
-      class="mb-8 text-center text-4xl font-semibold tracking-tight sm:mb-10 sm:text-5xl"
+    <div
+      class="mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:mb-10"
     >
-      {{ t('navigation.blogs') }}
-    </h1>
+      <h1
+        id="blogs-heading"
+        class="text-center text-4xl font-semibold tracking-tight sm:text-5xl"
+      >
+        {{ t('navigation.blogs') }}
+      </h1>
+      <a
+        :href="blogFeed.path"
+        :type="blogFeed.type"
+        class="btn rounded-full btn-outline text-amber-800 btn-sm dark:text-amber-300"
+      >
+        <Icon icon="mdi:rss" class="size-4" aria-hidden="true" />
+        {{ t('blogs.rssSubscribe') }}
+      </a>
+    </div>
 
     <UiCardSpotlight
+      v-for="post in blogPosts"
+      :key="post.id"
       color="rgba(16, 185, 129, 0.18)"
-      class="rounded-3xl border border-base-content/10 bg-base-100 shadow-sm dark:bg-base-200"
+      class="mb-6 rounded-3xl border border-base-content/10 bg-base-100 shadow-sm last:mb-0 dark:bg-base-200"
     >
       <article
         class="card relative lg:card-side"
-        aria-labelledby="vitest-title"
+        :aria-labelledby="`${post.id}-title`"
       >
         <figure
           class="relative aspect-[1000/502] w-full shrink-0 overflow-hidden lg:aspect-auto lg:w-1/2"
         >
           <img
-            src="/imgs/blogs/vitest-browser-mode.webp"
-            width="1000"
-            height="502"
-            alt="Vitest 4.0"
+            :src="post.cover.src"
+            :width="post.cover.width"
+            :height="post.cover.height"
+            :alt="post.cover.alt"
             class="absolute inset-0 size-full object-cover"
           />
         </figure>
@@ -36,28 +50,36 @@
           <div
             class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-base-content/70"
           >
-            <time :datetime="publishedOn">{{ publicationDate }}</time>
+            <time :datetime="post.publishedAt">
+              {{ dateFormatter.format(new Date(post.publishedAt)) }}
+            </time>
             <span aria-hidden="true">·</span>
-            <span>{{ t('blogs.readingTime', { minutes: 5 }) }}</span>
+            <span>{{
+              t('blogs.readingTime', { minutes: post.readingMinutes })
+            }}</span>
             <span aria-hidden="true">·</span>
             <span>{{ t('blogs.english') }}</span>
           </div>
 
           <h2
-            id="vitest-title"
-            lang="en"
+            :id="`${post.id}-title`"
+            :lang="blogFeed.language"
             class="card-title text-2xl leading-tight font-semibold tracking-tight sm:text-3xl"
           >
-            Why should you use vitest browser mode right now?
+            {{ post.title }}
           </h2>
 
           <p class="grow-0 text-base leading-relaxed text-base-content/75">
-            {{ t('blogs.vitestBrowserModeSummary') }}
+            {{
+              te(`blogs.summaries.${post.id}`)
+                ? t(`blogs.summaries.${post.id}`)
+                : post.summary
+            }}
           </p>
 
           <div class="card-actions pt-1">
             <NuxtLink
-              :to="articleUrl"
+              :to="post.url"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-neutral"
@@ -78,17 +100,16 @@
 
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
+import { blogFeed, blogPosts } from '#shared/data/blog';
 
-const { locale, t } = useI18n();
+const { locale, t, te } = useI18n();
 
-const articleUrl =
-  'https://medium.com/@fswwdza/why-should-you-use-vitest-browser-mode-right-now-b89b96a8f954';
-const publishedOn = '2025-11-11';
-const publicationDate = computed(() =>
-  new Intl.DateTimeFormat(locale.value, {
-    dateStyle: 'medium',
-    timeZone: 'UTC',
-  }).format(new Date(publishedOn)),
+const dateFormatter = computed(
+  () =>
+    new Intl.DateTimeFormat(locale.value, {
+      dateStyle: 'medium',
+      timeZone: 'UTC',
+    }),
 );
 
 useHead(() => ({ title: t('navigation.blogs') }));

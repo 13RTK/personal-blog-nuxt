@@ -11,6 +11,25 @@ pnpm format       # format with oxfmt
 pnpm format:check # check only, no writes
 ```
 
+## Browser tests
+
+```bash
+pnpm exec playwright install chromium
+pnpm test          # Open Chromium with the Vitest UI and keep it open
+pnpm test:run      # Run once in headless Chromium
+pnpm test:watch    # Watch for changes in headless Chromium
+pnpm test:coverage # Run headless and generate a coverage report
+```
+
+In VS Code, run `test` from NPM Scripts to open the same Chromium window as
+`pnpm test`. Select a test in the Vitest sidebar to inspect its result and
+recorded browser steps. Press Ctrl+C in the terminal to close the runner.
+
+The browser tests use the real course catalog and locale messages. The coverage
+report focuses on the course page, card flipping, and cover loading. The line
+coverage threshold is 90% for those files. Open `coverage/index.html` to inspect
+the report.
+
 ## Formatting (oxfmt)
 
 Configured in `.oxfmtrc.json`, migrated from `.prettierrc` with `oxfmt --migrate=prettier`. `printWidth` stays at 80 to match the existing code.

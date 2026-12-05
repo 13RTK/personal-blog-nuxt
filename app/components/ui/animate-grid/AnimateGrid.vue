@@ -17,13 +17,18 @@
         v-for="(item, index) in props.cards"
         :key="index"
         ref="card"
-        class="card block rounded border border-transparent px-3 py-5 transition-all duration-200"
-        :style="{
-          zIndex: index + 1,
-        }"
+        :data-tip="item.desc"
+        class="tooltip relative tooltip-bottom z-0 block focus-within:z-10 hover:z-20"
       >
-        <NuxtLink :to="item.link" target="_blank">
-          <div class="tooltip tooltip-bottom" :data-tip="item.desc">
+        <NuxtLink
+          :to="item.link"
+          :target="item.target"
+          :aria-label="item.desc"
+          class="block rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        >
+          <div
+            class="card block rounded border border-transparent px-3 py-5 transition-all duration-200"
+          >
             <slot name="logo" :logo="item.logo" :index="index" />
           </div>
         </NuxtLink>
@@ -42,6 +47,7 @@ interface Cards {
   logo: string;
   link: string;
   desc: string;
+  target?: string;
 }
 interface Props {
   class?: string;
@@ -164,25 +170,25 @@ onMounted(() => {
   shape-rendering: geometricPrecision;
 }
 
-.card-raised-small {
+.card-raised-small .card {
   border: 1px solid rgba(0, 193, 106, 0.3);
   transform: scale(1.05) translateX(-5px) translateY(-5px) translateZ(0);
   animation: text-glow-small 1.5s alternate infinite ease-in-out;
 }
 
-.card-raised-big {
+.card-raised-big .card {
   border: 1px solid rgba(0, 193, 106, 0.5);
   background-color: white;
   transform: scale(1.15) translateX(-20px) translateY(-20px) translateZ(15px);
   animation: text-glow 1.5s alternate infinite ease-in-out;
 }
 
-.dark .card-raised-big {
+.dark .card-raised-big .card {
   border: 1px solid rgba(217, 251, 232, 0.3);
   background-color: #020420;
 }
 
-.dark .card-raised-small {
+.dark .card-raised-small .card {
   border: 1px solid rgba(217, 251, 232, 0.2);
   transform: scale(1.05) translateX(-5px) translateY(-5px) translateZ(0);
 }

@@ -3,9 +3,10 @@
     <UiAnimateGrid :cards>
       <template #logo="{ logo }">
         <img
-          class="logo mx-auto h-10 w-10 object-contain"
+          class="logo h-10 w-10 object-contain"
           :class="darkLogos.has(logo) && 'dark:invert'"
           :src="logo"
+          alt=""
         />
       </template>
     </UiAnimateGrid>
@@ -130,7 +131,7 @@ const courses = [
     link: 'https://www.bilibili.com/video/BV1vxcweoEJS/',
     desc: 'Docker',
   },
-];
+].map((course) => ({ ...course, target: '_blank' }));
 
 const cards = computed(() => [
   ...courses,

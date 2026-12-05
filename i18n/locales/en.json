@@ -18,7 +18,7 @@
     "readingTime": "{minutes} min read",
     "english": "English",
     "readOnMedium": "Read on Medium",
-    "vitestBrowserModeSummary": "Run Vitest tests in a real browser and see how that simplifies testing with APIs like matchMedia and ResizeObserver."
+    "rssSubscribe": "Subscribe via RSS"
   },
   "home": {
     "role": "Full Stack Developer, Content Creator",

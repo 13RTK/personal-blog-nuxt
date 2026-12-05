@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite';
+import { blogFeed } from './shared/data/blog';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -32,10 +33,22 @@ export default defineNuxtConfig({
       { code: 'zh', language: 'zh-CN', file: 'zh.json' },
     ],
   },
+  routeRules: {
+    [blogFeed.path]: {
+      prerender: true,
+      headers: { 'Content-Type': `${blogFeed.type}; charset=utf-8` },
+    },
+  },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       link: [
+        {
+          rel: 'alternate',
+          type: blogFeed.type,
+          title: blogFeed.title,
+          href: blogFeed.path,
+        },
         {
           rel: 'icon',
           type: 'image/png',

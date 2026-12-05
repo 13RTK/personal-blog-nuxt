@@ -7,6 +7,15 @@
       <p>{{ $t('site.copyright', { year: new Date().getFullYear() }) }}</p>
     </aside>
     <nav class="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
+      <a
+        :href="blogFeed.path"
+        :type="blogFeed.type"
+        :aria-label="$t('blogs.rssSubscribe')"
+        class="inline-flex items-center gap-1.5 text-sm hover:underline"
+      >
+        <Icon icon="mdi:rss" class="size-5" aria-hidden="true" />
+        RSS
+      </a>
       <!-- GitHub -->
       <NuxtLink
         class="cursor-pointer"
@@ -48,3 +57,8 @@
     </nav>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { Icon } from '@iconify/vue';
+import { blogFeed } from '#shared/data/blog';
+</script>
