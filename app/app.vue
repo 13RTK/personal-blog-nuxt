@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full w-full bg-white dark:bg-gray-800">
+  <div class="flex min-h-dvh w-full flex-col bg-white dark:bg-gray-800">
     <!-- TODO: Refactor Navbar -->
     <nav
       data-navbar
@@ -8,7 +8,7 @@
       <Navbar />
     </nav>
 
-    <main class="mt-1 text-black dark:bg-gray-800 dark:text-white">
+    <main class="mt-1 grow text-black dark:bg-gray-800 dark:text-white">
       <NuxtPage />
     </main>
 

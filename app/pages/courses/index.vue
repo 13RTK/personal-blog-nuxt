@@ -16,6 +16,8 @@
           {{ $t('courses.learningPath') }}
         </span>
         <h1
+          ref="coursesHeading"
+          tabindex="-1"
           class="text-6xl font-bold text-slate-950 sm:text-8xl lg:text-9xl dark:text-white"
         >
           {{ $t('navigation.courses') }}
@@ -163,7 +165,10 @@
       </Motion>
     </UiAuroraBackground>
 
-    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div
+      :style="{ '--course-navbar-height': `${tabsOffset}px` }"
+      class="mx-auto w-full max-w-7xl px-4 [--course-anchor-offset:4rem] sm:px-6 lg:px-8 lg:[--course-anchor-offset:6rem]"
+    >
       <!-- Roadmap -->
       <HaloBorder class="mt-8 mb-6">
         <NuxtLink
@@ -200,13 +205,61 @@
 
       <!-- Category anchors -->
       <nav
-        :style="{ top: `${tabsOffset}px` }"
+        class="sticky top-[calc(var(--course-navbar-height)+0.5rem)] z-40 w-fit lg:hidden"
+        :aria-label="$t('courses.categories')"
+      >
+        <details
+          ref="mobileCategories"
+          class="group dropdown"
+          @keydown.esc.stop="closeMobileCategories(true)"
+        >
+          <summary
+            ref="mobileCategoriesTrigger"
+            class="btn min-h-11 list-none gap-2 rounded-full border-base-content/10 bg-base-100 px-4 font-medium text-base-content shadow-sm [&::-webkit-details-marker]:hidden"
+          >
+            <Icon
+              icon="mdi:format-list-bulleted"
+              class="size-4"
+              aria-hidden="true"
+            />
+            {{ $t('courses.categories') }}
+            <Icon
+              icon="mdi:chevron-down"
+              class="size-4 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+
+          <ul
+            class="dropdown-content menu mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-2xl border border-base-content/10 bg-base-100 p-1.5 text-base-content shadow-lg"
+          >
+            <li v-for="group in courseGroups" :key="group.id">
+              <NuxtLink
+                :to="`#${group.id}`"
+                class="min-h-11 gap-2.5"
+                @click="closeMobileCategories(true)"
+              >
+                <Icon
+                  :icon="group.icon"
+                  class="size-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <span class="min-w-0 wrap-anywhere">{{
+                  $t(`courses.groups.${group.id}`)
+                }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </details>
+      </nav>
+
+      <nav
         :class="
           tocShown
             ? 'lg:pointer-events-none lg:opacity-0'
             : 'lg:pointer-events-auto lg:opacity-100'
         "
-        class="sticky tabs-box z-40 tabs w-full overflow-x-auto bg-base-100/80 backdrop-blur transition-opacity duration-300"
+        class="sticky top-(--course-navbar-height) tabs-box z-40 tabs hidden w-full overflow-x-auto bg-base-100/80 backdrop-blur transition-opacity duration-300 lg:flex"
         :aria-label="$t('courses.categories')"
       >
         <NuxtLink
@@ -227,8 +280,7 @@
             v-for="(group, groupIndex) in courseGroups"
             :id="group.id"
             :key="group.id"
-            :style="{ scrollMarginTop: `${tabsOffset + 96}px` }"
-            class="pt-14"
+            class="scroll-mt-[calc(var(--course-navbar-height)+var(--course-anchor-offset))] pt-14"
           >
             <header
               class="flex flex-wrap items-center justify-between gap-4 border-b border-base-300 pb-4"
@@ -276,8 +328,7 @@
                   : undefined
               "
               :key="sectionIndex"
-              :style="{ scrollMarginTop: `${tabsOffset + 96}px` }"
-              class="mt-8"
+              class="mt-8 scroll-mt-[calc(var(--course-navbar-height)+var(--course-anchor-offset))]"
             >
               <div
                 v-if="section.frameworks.length"
@@ -326,7 +377,7 @@
                   :while-in-view="{ opacity: 1, y: 0 }"
                   :viewport="{ once: true, amount: 0.2 }"
                   :transition="{ duration: 0.5, ease: 'easeOut' }"
-                  class="relative"
+                  class="relative isolate"
                 >
                   <FlipCard
                     :flipped="flippedCards.has(course.link)"
@@ -480,7 +531,7 @@
                        flip control; desktop cards flip on hover. -->
                   <button
                     type="button"
-                    class="absolute right-3 bottom-3 z-50 flex size-8 items-center justify-center rounded-full bg-slate-950/70 text-white/80 ring-1 ring-white/15 backdrop-blur transition active:scale-95 lg:hidden"
+                    class="absolute right-3 bottom-3 z-10 flex size-8 items-center justify-center rounded-full bg-slate-950/70 text-white/80 ring-1 ring-white/15 backdrop-blur transition active:scale-95 lg:hidden"
                     :aria-label="
                       flippedCards.has(course.link)
                         ? $t('courses.hideDetails', {
@@ -536,11 +587,22 @@
         </div>
       </div>
     </div>
+
+    <button
+      v-if="showBackToTop"
+      type="button"
+      class="btn fixed right-[calc(env(safe-area-inset-right,0px)+1rem)] bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-30 btn-circle size-12 border-sky-800 bg-sky-700 text-white shadow-lg ring-2 ring-white hover:bg-sky-800 focus-visible:outline-offset-4 focus-visible:outline-sky-700 lg:hidden dark:border-sky-200 dark:bg-sky-300 dark:text-slate-950 dark:ring-slate-950 dark:hover:bg-sky-200 dark:focus-visible:outline-sky-300"
+      :aria-label="$t('courses.backToTop')"
+      @click="scrollToTop"
+    >
+      <Icon icon="mdi:arrow-up" class="size-5" aria-hidden="true" />
+    </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { Icon } from '@iconify/vue';
+import { onClickOutside, useWindowScroll } from '@vueuse/core';
 import { Motion } from 'motion-v';
 import AnimatedModal from '@/components/ui/animated-modal/AnimatedModal.vue';
 import AnimatedModalBody from '@/components/ui/animated-modal/AnimatedModalBody.vue';
@@ -559,8 +621,27 @@ import {
 } from '~/data/courses';
 
 const { t, te } = useI18n();
+const route = useRoute();
+const router = useRouter();
 
 useHead(() => ({ title: t('navigation.courses') }));
+
+const coursesHeading = ref<HTMLElement | null>(null);
+const { y: scrollY } = useWindowScroll();
+const showBackToTop = computed(() => scrollY.value > 480);
+
+function scrollToTop() {
+  coursesHeading.value?.focus({ preventScroll: true });
+
+  if (route.hash) {
+    return router.replace({ path: route.path, query: route.query, hash: '' });
+  }
+
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+}
 
 function courseText(course: Course, field: 'title' | 'description') {
   const slug = course.cover
@@ -588,6 +669,19 @@ const currentYear = new Date().getFullYear();
 
 // The timeline rail replaces the category tabs once it is visible on desktop.
 const tocShown = ref(false);
+
+const mobileCategories = ref<HTMLDetailsElement | null>(null);
+const mobileCategoriesTrigger = ref<HTMLElement | null>(null);
+
+function closeMobileCategories(restoreFocus = false) {
+  if (!mobileCategories.value?.open) return;
+
+  mobileCategories.value.open = false;
+  if (restoreFocus)
+    mobileCategoriesTrigger.value?.focus({ preventScroll: true });
+}
+
+onClickOutside(mobileCategories, () => closeMobileCategories());
 
 // Touch screens have no hover, so a small button flips the card instead.
 const flippedCards = ref(new Set<string>());

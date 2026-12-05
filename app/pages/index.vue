@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto w-full max-w-2xl px-4 pt-10 sm:px-6 lg:px-8">
+  <div class="mx-auto w-full max-w-2xl px-4 pt-10 sm:px-6 lg:max-w-3xl lg:px-8">
     <!-- Profile -->
     <UiHomeProfile />
 

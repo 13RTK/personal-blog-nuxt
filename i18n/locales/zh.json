@@ -14,19 +14,17 @@
     "toggleTheme": "切换浅色和深色主题",
     "switchLanguage": "切换到英文"
   },
+  "blogs": {
+    "readingTime": "{minutes} 分钟阅读",
+    "english": "英文",
+    "readOnMedium": "在 Medium 阅读",
+    "vitestBrowserModeSummary": "在真实浏览器中运行 Vitest，看看使用 matchMedia 和 ResizeObserver 这类 API 的组件测试如何变得更简单。"
+  },
   "home": {
     "role": "全栈开发者、内容创作者",
     "intro": "我是一名远程工作的全栈开发者和内容创作者，目前负责带领一个前端开发团队。",
     "expertise": "我的工作涵盖前端开发、后端开发、SaaS 集成和云平台部署。",
     "approach": "我擅长把想法变成成熟的产品，在快速验证原型的同时，保持代码清晰、易于维护。",
-    "courseIntro": "我持续为初学者制作免费课程。前端课程包括 {vueIntro}、{vueAdvanced}、{reactIntro}、{reactAdvanced}、{reactNative}、{next} 和 {angular}。后端、桌面开发和测试课程包括 {node}、{nest}、{electron}、{vitest} 和 {postgres}。",
-    "courseLinks": {
-      "vueIntro": "Vue 简明教程",
-      "vueAdvanced": "Vue 进阶教程",
-      "reactIntro": "React 简明教程",
-      "reactAdvanced": "React 进阶教程",
-      "node": "Node.js 简明教程"
-    },
     "courses": "我的课程与视频",
     "moreCourses": "探索更多课程"
   },
@@ -38,6 +36,7 @@
     "bilibiliChannel": "哔哩哔哩频道",
     "roadmap": "全栈 JavaScript 学习路线",
     "categories": "课程分类",
+    "backToTop": "回到顶部",
     "courseUnit": "门课程",
     "general": "通用",
     "thisYear": "今年发布",

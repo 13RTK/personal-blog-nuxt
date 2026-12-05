@@ -26,7 +26,7 @@
         </div>
         <ul
           tabindex="0"
-          class="dropdown-content menu z-1 mt-3 w-52 menu-sm rounded-box bg-white p-2 text-black shadow dark:bg-black dark:text-white"
+          class="dropdown-content menu z-1 mt-3 w-52 menu-lg rounded-box bg-white p-2 text-black shadow dark:bg-black dark:text-white [&_li>a]:min-h-11"
           @click="closeMenu"
         >
           <li>

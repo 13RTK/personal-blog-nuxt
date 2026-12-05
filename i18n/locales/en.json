@@ -14,19 +14,17 @@
     "toggleTheme": "Toggle light/dark mode",
     "switchLanguage": "Switch to Simplified Chinese"
   },
+  "blogs": {
+    "readingTime": "{minutes} min read",
+    "english": "English",
+    "readOnMedium": "Read on Medium",
+    "vitestBrowserModeSummary": "Run Vitest tests in a real browser and see how that simplifies testing with APIs like matchMedia and ResizeObserver."
+  },
   "home": {
     "role": "Full Stack Developer, Content Creator",
     "intro": "I'm a remote full-stack developer and a content creator. currently, I work as a team leader of frontend-dev team.",
     "expertise": "My expertise spans frontend development, backend development, SaaS integration and Cloud-Platform host.",
     "approach": "I help transform ideas into polished products by balancing rapid prototyping with clean, maintainable code—optimizing both velocity and quality.",
-    "courseIntro": "I keep making free courses for beginners. On the frontend: {vueIntro} and {vueAdvanced}, {reactIntro} and {reactAdvanced}, {reactNative}, {next} and {angular}. On the backend, desktop and testing side: {node}, {nest}, {electron}, {vitest} and {postgres}.",
-    "courseLinks": {
-      "vueIntro": "Vue Concise",
-      "vueAdvanced": "Vue Advanced",
-      "reactIntro": "React Concise",
-      "reactAdvanced": "React Advanced",
-      "node": "NodeJS Concise"
-    },
     "courses": "My courses/videos",
     "moreCourses": "Explore more courses"
   },
@@ -38,6 +36,7 @@
     "bilibiliChannel": "Bilibili channel",
     "roadmap": "Full-stack JS Roadmap",
     "categories": "Course categories",
+    "backToTop": "Back to top",
     "courseUnit": "course | courses",
     "general": "General",
     "thisYear": "THIS YEAR",
