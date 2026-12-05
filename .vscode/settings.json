@@ -3,5 +3,9 @@
   "editor.formatOnSave": true,
   "[vue]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
-  }
+  },
+  "i18n-ally.localesPaths": [
+    "i18n",
+    "i18n/locales"
+  ]
 }
