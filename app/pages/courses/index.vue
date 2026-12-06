@@ -1,7 +1,7 @@
 <template>
   <div class="pb-16">
     <UiAuroraBackground
-      class="h-[56vh] min-h-[420px] items-center justify-center px-4 text-center"
+      class="h-[56vh] min-h-105 items-center justify-center px-4 text-center"
     >
       <Motion
         as="div"
@@ -195,7 +195,6 @@ useHead(() => ({ title: t('navigation.courses') }));
 
 const { tocGroups } = useCourseCatalog();
 const {
-  coursesHeading,
   showBackToTop,
   scrollToTop,
   tocShown,
