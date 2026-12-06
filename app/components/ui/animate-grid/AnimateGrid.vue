@@ -93,8 +93,8 @@ onMounted(() => {
       () => removeCardClasses(el, adjacentCards),
       200,
     );
-    watch(isOutside, (isOutside) => {
-      if (!isOutside) {
+    watch(isOutside, (outside) => {
+      if (!outside) {
         el.classList.add('card-raised-big');
         adjacentCards.forEach((adjacentCard) => {
           adjacentCard?.classList.add('card-raised-small');

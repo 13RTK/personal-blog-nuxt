@@ -15,8 +15,7 @@
           :aria-label="$t('navigation.home')"
           class="inline-flex cursor-pointer"
         >
-          <Icon
-            icon="ic:baseline-home"
+          <IcBaselineHome
             class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
           />
         </NuxtLinkLocale>
@@ -38,8 +37,7 @@
           :aria-label="$t('navigation.blogs')"
           class="inline-flex cursor-pointer"
         >
-          <Icon
-            icon="ic:baseline-edit-note"
+          <IcBaselineEditNote
             class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
           />
         </NuxtLinkLocale>
@@ -61,8 +59,7 @@
           :aria-label="$t('navigation.courses')"
           class="inline-flex cursor-pointer"
         >
-          <Icon
-            icon="material-symbols:book-2"
+          <MaterialSymbolsBook2
             class="text-4xl text-blue-500 opacity-70 transition-colors hover:text-orange-500 dark:text-blue-200 dark:hover:text-orange-400"
           />
         </NuxtLinkLocale>
@@ -84,8 +81,7 @@
           :aria-label="$t('navigation.contact')"
           class="inline-flex cursor-pointer"
         >
-          <Icon
-            icon="mdi:email"
+          <MdiEmail
             class="text-4xl text-green-500 opacity-70 transition-colors hover:text-orange-500 dark:text-green-200 dark:hover:text-orange-400"
           />
         </NuxtLinkLocale>
@@ -95,5 +91,8 @@
 </template>
 
 <script setup lang="ts">
-import { Icon } from '@iconify/vue';
+import IcBaselineEditNote from '~icons/ic/baseline-edit-note';
+import IcBaselineHome from '~icons/ic/baseline-home';
+import MaterialSymbolsBook2 from '~icons/material-symbols/book-2';
+import MdiEmail from '~icons/mdi/email';
 </script>

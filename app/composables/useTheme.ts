@@ -1,6 +1,7 @@
+import { THEME_STORAGE_KEY } from '#shared/constants/theme';
+
 export type ThemeMode = 'light' | 'dark' | 'system';
 
-const STORAGE_KEY = 'theme';
 const MODES: ThemeMode[] = ['system', 'light', 'dark'];
 
 /**
@@ -42,8 +43,8 @@ export function useTheme() {
 
     if (!persist) return;
 
-    if (next === 'system') localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, next);
+    if (next === 'system') localStorage.removeItem(THEME_STORAGE_KEY);
+    else localStorage.setItem(THEME_STORAGE_KEY, next);
   }
 
   /** system → light → dark → system */

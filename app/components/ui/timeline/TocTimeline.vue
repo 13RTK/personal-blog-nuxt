@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import { Icon } from '@iconify/vue';
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  type Component,
+} from 'vue';
 
 export interface TocSection {
   id: string;
@@ -11,7 +17,7 @@ export interface TocSection {
 export interface TocGroup {
   id: string;
   label: string;
-  icon: string;
+  icon: Component;
   color: string;
   count: number;
   sections: TocSection[];
@@ -146,8 +152,8 @@ onBeforeUnmount(() => {
                 activeGroupId === group.id ? '' : 'border-base-content/25'
               "
             />
-            <Icon
-              :icon="group.icon"
+            <component
+              :is="group.icon"
               class="text-base"
               :style="{ color: group.color }"
             />

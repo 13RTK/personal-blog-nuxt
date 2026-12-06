@@ -7,6 +7,10 @@
           :class="darkLogos.has(logo) && 'dark:invert'"
           :src="logo"
           alt=""
+          width="40"
+          height="40"
+          loading="lazy"
+          decoding="async"
         />
       </template>
     </UiAnimateGrid>

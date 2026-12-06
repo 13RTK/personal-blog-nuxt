@@ -45,6 +45,8 @@
             class="size-full rounded-lg object-cover"
             :style="imageStyle"
             alt="preview"
+            loading="lazy"
+            decoding="async"
             @load="handleImageLoad"
           />
         </div>

@@ -13,7 +13,7 @@
         :aria-label="$t('blogs.rssSubscribe')"
         class="inline-flex items-center gap-1.5 text-sm hover:underline"
       >
-        <Icon icon="mdi:rss" class="size-5" aria-hidden="true" />
+        <MdiRss class="size-5" aria-hidden="true" />
         RSS
       </a>
       <!-- GitHub -->
@@ -21,7 +21,7 @@
         class="cursor-pointer"
         target="_blank"
         aria-label="GitHub"
-        to="https://github.com/13RTK"
+        :to="githubProfile.url"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import { Icon } from '@iconify/vue';
+import MdiRss from '~icons/mdi/rss';
 import { blogFeed } from '#shared/data/blog';
+import { githubProfile } from '~/data/social';
 </script>

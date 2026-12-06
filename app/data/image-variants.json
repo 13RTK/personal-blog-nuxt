@@ -1,0 +1,530 @@
+{
+  "/imgs/blogs/vitest-browser-mode.webp": [
+    {
+      "url": "/imgs/blogs/vitest-browser-mode-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/blogs/vitest-browser-mode-960.webp",
+      "width": 960
+    },
+    {
+      "url": "/imgs/blogs/vitest-browser-mode.webp",
+      "width": 1000
+    }
+  ],
+  "/imgs/courses/angular-essentials.jpg": [
+    {
+      "url": "/imgs/courses/angular-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/angular-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/convex-quick-start.jpg": [
+    {
+      "url": "/imgs/courses/convex-quick-start-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/convex-quick-start-960.webp",
+      "width": 960
+    },
+    {
+      "url": "/imgs/courses/convex-quick-start.jpg",
+      "width": 1218
+    }
+  ],
+  "/imgs/courses/docker-essentials.jpg": [
+    {
+      "url": "/imgs/courses/docker-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/docker-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/electron-essentials.jpg": [
+    {
+      "url": "/imgs/courses/electron-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/electron-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/frontend-ui-libraries.jpg": [
+    {
+      "url": "/imgs/courses/frontend-ui-libraries-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/frontend-ui-libraries.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/git-essentials.jpg": [
+    {
+      "url": "/imgs/courses/git-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/git-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/nestjs-essentials.jpg": [
+    {
+      "url": "/imgs/courses/nestjs-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/nestjs-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/nextjs-essentials.jpg": [
+    {
+      "url": "/imgs/courses/nextjs-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/nextjs-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/nodejs-essentials.jpg": [
+    {
+      "url": "/imgs/courses/nodejs-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/nodejs-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/nodejs-typescript.jpg": [
+    {
+      "url": "/imgs/courses/nodejs-typescript-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/nodejs-typescript.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/postgresql-quick-start.jpg": [
+    {
+      "url": "/imgs/courses/postgresql-quick-start-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/postgresql-quick-start.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/postgrest-quick-start.jpg": [
+    {
+      "url": "/imgs/courses/postgrest-quick-start-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/postgrest-quick-start.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/react-advanced.jpg": [
+    {
+      "url": "/imgs/courses/react-advanced-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/react-advanced.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/react-essentials.jpg": [
+    {
+      "url": "/imgs/courses/react-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/react-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/react-native-essentials.jpg": [
+    {
+      "url": "/imgs/courses/react-native-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/react-native-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/react-typescript.jpg": [
+    {
+      "url": "/imgs/courses/react-typescript-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/react-typescript.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/roadmap.jpg": [
+    {
+      "url": "/imgs/courses/roadmap-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/roadmap.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/supabase-in-full.jpg": [
+    {
+      "url": "/imgs/courses/supabase-in-full-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/supabase-in-full.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-actify.jpg": [
+    {
+      "url": "/imgs/courses/ui-actify-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-actify.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-chakra-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-chakra-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-chakra-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-daisyui.jpg": [
+    {
+      "url": "/imgs/courses/ui-daisyui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-daisyui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-elastic-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-elastic-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-elastic-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-equal-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-equal-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-equal-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-flowbite.jpg": [
+    {
+      "url": "/imgs/courses/ui-flowbite-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-flowbite.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-heroui.jpg": [
+    {
+      "url": "/imgs/courses/ui-heroui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-heroui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-inspira-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-inspira-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-inspira-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-ionic.jpg": [
+    {
+      "url": "/imgs/courses/ui-ionic-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-ionic.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-keep-react.jpg": [
+    {
+      "url": "/imgs/courses/ui-keep-react-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-keep-react.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-layui.jpg": [
+    {
+      "url": "/imgs/courses/ui-layui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-layui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-magic-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-magic-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-magic-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-mamba-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-mamba-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-mamba-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-mantine-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-mantine-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-mantine-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-material-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-material-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-material-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-nutui.jpg": [
+    {
+      "url": "/imgs/courses/ui-nutui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-nutui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-preline.jpg": [
+    {
+      "url": "/imgs/courses/ui-preline-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-preline.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-primeui.jpg": [
+    {
+      "url": "/imgs/courses/ui-primeui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-primeui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-quasar.jpg": [
+    {
+      "url": "/imgs/courses/ui-quasar-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-quasar.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-semi-design.jpg": [
+    {
+      "url": "/imgs/courses/ui-semi-design-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-semi-design.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-shadcn-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-shadcn-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-shadcn-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-shoelace.jpg": [
+    {
+      "url": "/imgs/courses/ui-shoelace-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-shoelace.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-stylex.jpg": [
+    {
+      "url": "/imgs/courses/ui-stylex-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-stylex.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-tailwind-css.jpg": [
+    {
+      "url": "/imgs/courses/ui-tailwind-css-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-tailwind-css.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-tailwind-elements.jpg": [
+    {
+      "url": "/imgs/courses/ui-tailwind-elements-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-tailwind-elements.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-vant-ui.jpg": [
+    {
+      "url": "/imgs/courses/ui-vant-ui-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-vant-ui.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-varlet.jpg": [
+    {
+      "url": "/imgs/courses/ui-varlet-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-varlet.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/ui-vuetify.jpg": [
+    {
+      "url": "/imgs/courses/ui-vuetify-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/ui-vuetify.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/vitest-react.jpg": [
+    {
+      "url": "/imgs/courses/vitest-react-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/vitest-react.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/vue-advanced.jpg": [
+    {
+      "url": "/imgs/courses/vue-advanced-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/vue-advanced.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/vue-essentials.jpg": [
+    {
+      "url": "/imgs/courses/vue-essentials-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/vue-essentials.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/vue-typescript.jpg": [
+    {
+      "url": "/imgs/courses/vue-typescript-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/vue-typescript.jpg",
+      "width": 640
+    }
+  ],
+  "/imgs/courses/vue-vitest.jpg": [
+    {
+      "url": "/imgs/courses/vue-vitest-480.webp",
+      "width": 480
+    },
+    {
+      "url": "/imgs/courses/vue-vitest.jpg",
+      "width": 640
+    }
+  ]
+}

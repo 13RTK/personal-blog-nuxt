@@ -17,7 +17,7 @@
         :type="blogFeed.type"
         class="btn rounded-full btn-outline text-amber-800 btn-sm dark:text-amber-300"
       >
-        <Icon icon="mdi:rss" class="size-4" aria-hidden="true" />
+        <MdiRss class="size-4" aria-hidden="true" />
         {{ t('blogs.rssSubscribe') }}
       </a>
     </div>
@@ -37,9 +37,13 @@
         >
           <img
             :src="post.cover.src"
+            :srcset="srcsetFor(post.cover.src)"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             :width="post.cover.width"
             :height="post.cover.height"
             :alt="post.cover.alt"
+            loading="lazy"
+            decoding="async"
             class="absolute inset-0 size-full object-cover"
           />
         </figure>
@@ -85,11 +89,7 @@
               class="btn btn-neutral"
             >
               {{ t('blogs.readOnMedium') }}
-              <Icon
-                icon="mdi:arrow-top-right"
-                class="size-4"
-                aria-hidden="true"
-              />
+              <MdiArrowTopRight class="size-4" aria-hidden="true" />
             </NuxtLink>
           </div>
         </div>
@@ -99,7 +99,9 @@
 </template>
 
 <script setup lang="ts">
-import { Icon } from '@iconify/vue';
+import MdiArrowTopRight from '~icons/mdi/arrow-top-right';
+import MdiRss from '~icons/mdi/rss';
+import { srcsetFor } from '~/lib/images';
 import { blogFeed, blogPosts } from '#shared/data/blog';
 
 const { locale, t, te } = useI18n();

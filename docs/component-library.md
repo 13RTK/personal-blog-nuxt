@@ -22,8 +22,18 @@ It is not an npm package: components are pulled from the registry into `app/comp
 
 Component list: https://inspira-ui.com/components
 
-## Icon caveat
+## Icons
 
-`iconLibrary` in `components.json` only accepts what the shadcn-vue CLI supports: `lucide` / `tabler` / `hugeicons` / `phosphor` / `remixicon` (see the CLI's `ICON_LIBRARIES` constant). **There is no `iconify` option.**
+Icons are compiled from local collections by `unplugin-icons` (Vite plugin in `nuxt.config.ts`). The collections are npm packages: `@iconify-json/mdi`, `@iconify-json/ic`, `@iconify-json/material-symbols`. Import each icon explicitly:
 
-This project actually uses `@iconify/vue`, so `iconLibrary` stays `lucide` (the registry's source library, which makes the CLI skip icon transformation). After pulling an Inspira UI component, replace the `lucide` icon imports with `<Icon icon="..." />` by hand.
+```ts
+import MdiRss from '~icons/mdi/rss';
+```
+
+Only imported icons are bundled, and nothing is fetched from the Iconify API at runtime. Never pass icon names as runtime strings (`<Icon icon="mdi:rss" />`): when data needs an icon (course groups, table of contents), store the imported component (`Component` from `vue`) and render it with `<component :is="..." />`.
+
+Custom platform marks in `app/assets/icons/social-platforms.json` are raw SVG bodies, rendered by `UiSocialIcon`, not by an icon library.
+
+## Icon caveat for the CLI
+
+`iconLibrary` in `components.json` only accepts what the shadcn-vue CLI supports: `lucide` / `tabler` / `hugeicons` / `phosphor` / `remixicon` (see the CLI's `ICON_LIBRARIES` constant). **There is no `iconify` option.** `iconLibrary` therefore stays `lucide` (the registry's source library, which makes the CLI skip icon transformation). After pulling an Inspira UI component, replace the `lucide` icon imports with explicit `~icons/...` imports by hand.

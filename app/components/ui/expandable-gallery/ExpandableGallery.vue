@@ -5,7 +5,13 @@
       :key="image"
       class="relative flex h-full flex-1 cursor-pointer overflow-hidden rounded-xl transition-all duration-500 ease-in-out hover:flex-[3]"
     >
-      <img class="relative h-full object-cover" :src="image" :alt="image" />
+      <img
+        class="relative h-full object-cover"
+        :src="image"
+        :alt="image"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </div>
 </template>

@@ -70,21 +70,28 @@ describe('course card translations', () => {
         [...links].map((link) => [link.href, link.closest('li')]),
       );
 
+      const missingTranslations = courses.flatMap((course) => {
+        if (locale !== 'zh') return [];
+
+        const slug = courseSlug(course);
+        const translation = zh.catalog[slug];
+        const problems: string[] = [];
+        if (!/\p{Script=Han}/u.test(translation?.description ?? '')) {
+          problems.push(`${slug} Chinese description`);
+        }
+        if (
+          requiredChineseTitles.has(slug) &&
+          !/\p{Script=Han}/u.test(translation?.title ?? '')
+        ) {
+          problems.push(`${slug} Chinese title`);
+        }
+        return problems;
+      });
+      expect(missingTranslations).toEqual([]);
+
       for (const course of courses) {
         const slug = courseSlug(course);
         const translation = locale === 'zh' ? zh.catalog[slug] : undefined;
-        if (locale === 'zh') {
-          expect(
-            translation?.description ?? '',
-            `${slug} Chinese description`,
-          ).toMatch(/\p{Script=Han}/u);
-          if (requiredChineseTitles.has(slug)) {
-            expect(translation?.title ?? '', `${slug} Chinese title`).toMatch(
-              /\p{Script=Han}/u,
-            );
-          }
-        }
-
         const card = cardsByUrl.get(new URL(course.link).href);
         const title = translation?.title ?? course.title;
         const description = translation?.description ?? course.description;

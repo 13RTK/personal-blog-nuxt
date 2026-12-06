@@ -1,0 +1,66 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "vue",
+    "vitest"
+  ],
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-console": "warn"
+  },
+  "ignorePatterns": [
+    ".nuxt/**",
+    ".output/**",
+    ".vitest/**",
+    "coverage/**",
+    "dist/**",
+    "node_modules/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "nuxt.config.ts",
+        "vitest.config.ts",
+        "server/**/*.ts",
+        "shared/**/*.ts"
+      ],
+      "env": {
+        "node": true
+      }
+    },
+    {
+      "files": ["tests/**/*.ts"],
+      "rules": {
+        "vitest/expect-expect": "off"
+      }
+    },
+    {
+      "files": ["scripts/**/*.mjs"],
+      "env": { "node": true },
+      "rules": {
+        "no-console": "off",
+        "no-await-in-loop": "off"
+      }
+    },
+    {
+      "files": ["app/components/ui/home/CourseGrid.vue"],
+      "rules": {
+        "import/no-absolute-path": "off",
+        "oxc/no-map-spread": "off"
+      }
+    }
+  ]
+}

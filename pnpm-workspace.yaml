@@ -4,32 +4,3 @@ allowBuilds:
   # cloudflare/wrangler-action installs wrangler at deploy time, so pnpm needs
   # this approval in CI as well.
   workerd: true
-
-# pnpm 12 defaults to minimumReleaseAge: 1440 (nothing published in the last
-# 24 hours is installed). Instead of exempting packages with exclude, too-new
-# versions are rolled back to the newest release outside the window.
-# Cost: these overrides pin transitive dependencies until removed by hand;
-# revisit them whenever dependencies are upgraded.
-minimumReleaseAge: 1440
-
-overrides:
-  # Vue core packages (package.json pins vue to exactly 3.5.46).
-  # Do not use the '@vue/*' wildcard: it also matches @vue/devtools-api,
-  # which is on a completely different version line.
-  '@vue/compiler-core': 3.5.46
-  '@vue/compiler-dom': 3.5.46
-  '@vue/compiler-sfc': 3.5.46
-  '@vue/compiler-ssr': 3.5.46
-  '@vue/reactivity': 3.5.46
-  '@vue/runtime-core': 3.5.46
-  '@vue/runtime-dom': 3.5.46
-  '@vue/server-renderer': 3.5.46
-  '@vue/shared': 3.5.46
-  # vite / rollup chain
-  '@rollup/pluginutils': 5.5.1
-  # browserslist data chain
-  baseline-browser-mapping: 2.11.41
-  electron-to-chromium: 1.5.497
-  # Nitro / URL handling chain
-  seroval: 1.8.4
-  bare-url: 2.6.0

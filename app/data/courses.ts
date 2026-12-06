@@ -1,3 +1,10 @@
+import type { Component } from 'vue';
+import MdiCloudOutline from '~icons/mdi/cloud-outline';
+import MdiDevices from '~icons/mdi/devices';
+import MdiMonitorDashboard from '~icons/mdi/monitor-dashboard';
+import MdiPaletteSwatchOutline from '~icons/mdi/palette-swatch-outline';
+import MdiServer from '~icons/mdi/server';
+
 /**
  * Badge on the cover: difficulty for a course series, or the topic when the
  * video is a one-off (UI library tour, database, container, ...).
@@ -30,7 +37,8 @@ export interface Course {
 export interface CourseGroup {
   id: string;
   name: string;
-  icon: string;
+  /** Icon component, imported from a local collection (never a runtime name). */
+  icon: Component;
   accent: string;
   accentBg: string;
   hoverBorder: string;
@@ -48,7 +56,7 @@ export const courseGroups: CourseGroup[] = [
   {
     id: 'frontend',
     name: 'Frontend',
-    icon: 'mdi:monitor-dashboard',
+    icon: MdiMonitorDashboard,
     accent: 'text-sky-600 dark:text-sky-400',
     accentBg: 'bg-sky-500/10',
     hoverBorder: 'hover:border-sky-400/60',
@@ -170,7 +178,7 @@ export const courseGroups: CourseGroup[] = [
   {
     id: 'ui-libraries',
     name: 'UI Libraries',
-    icon: 'mdi:palette-swatch-outline',
+    icon: MdiPaletteSwatchOutline,
     accent: 'text-rose-600 dark:text-rose-400',
     accentBg: 'bg-rose-500/10',
     hoverBorder: 'hover:border-rose-400/60',
@@ -476,7 +484,7 @@ export const courseGroups: CourseGroup[] = [
   {
     id: 'backend',
     name: 'Backend',
-    icon: 'mdi:server',
+    icon: MdiServer,
     accent: 'text-emerald-600 dark:text-emerald-400',
     accentBg: 'bg-emerald-500/10',
     hoverBorder: 'hover:border-emerald-400/60',
@@ -548,7 +556,7 @@ export const courseGroups: CourseGroup[] = [
   {
     id: 'cross-platform',
     name: 'Cross-platform',
-    icon: 'mdi:devices',
+    icon: MdiDevices,
     accent: 'text-violet-600 dark:text-violet-400',
     accentBg: 'bg-violet-500/10',
     hoverBorder: 'hover:border-violet-400/60',
@@ -580,7 +588,7 @@ export const courseGroups: CourseGroup[] = [
   {
     id: 'saas-baas',
     name: 'SaaS / BaaS',
-    icon: 'mdi:cloud-outline',
+    icon: MdiCloudOutline,
     accent: 'text-amber-600 dark:text-amber-400',
     accentBg: 'bg-amber-500/10',
     hoverBorder: 'hover:border-amber-400/60',

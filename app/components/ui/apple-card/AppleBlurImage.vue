@@ -6,11 +6,16 @@ interface Props {
   src: string;
   alt?: string;
   class?: string;
+  /** Responsive candidates, see `srcsetFor()` in app/lib/images.ts. */
+  srcset?: string;
+  sizes?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   alt: '',
   class: '',
+  srcset: undefined,
+  sizes: undefined,
 });
 
 // Cover art is a large photo, so it is blurred until the browser has decoded it
@@ -32,6 +37,8 @@ onMounted(() => {
   <img
     ref="imageRef"
     :src="props.src"
+    :srcset="props.srcset"
+    :sizes="props.sizes"
     :alt="props.alt"
     loading="lazy"
     decoding="async"

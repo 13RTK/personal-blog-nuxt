@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
+import Icons from 'unplugin-icons/vite';
 import { blogFeed } from './shared/data/blog';
+import { THEME_STORAGE_KEY } from './shared/constants/theme';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -9,6 +11,9 @@ export default defineNuxtConfig({
   vite: {
     plugins: [
       tailwindcss(),
+      // Icons are imported explicitly (`~icons/mdi/home`) so only the used ones
+      // are bundled. Collections come from @iconify-json/*, never the network.
+      Icons({ compiler: 'vue3' }),
       {
         // Nuxt 4.7 still sets the deprecated `css.devSourcemap` Vite option, which
         // Vite 8 warns about twice per build. Drop it before the config is resolved.
@@ -70,7 +75,7 @@ export default defineNuxtConfig({
       script: [
         {
           // Applied before first paint to avoid a light/dark flash.
-          innerHTML: `(function(){try{var s=localStorage.getItem('theme');var m=(s==='light'||s==='dark')?s:'system';var d=m==='system'?window.matchMedia('(prefers-color-scheme: dark)').matches:m==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.dataset.themeMode=m;r.style.colorScheme=d?'dark':'light'}catch(e){}})()`,
+          innerHTML: `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});var m=(s==='light'||s==='dark')?s:'system';var d=m==='system'?window.matchMedia('(prefers-color-scheme: dark)').matches:m==='dark';var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light';r.dataset.themeMode=m;r.style.colorScheme=d?'dark':'light'}catch(e){}})()`,
           tagPosition: 'head',
         },
       ],
