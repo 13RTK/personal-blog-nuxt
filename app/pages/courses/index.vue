@@ -195,6 +195,7 @@ useHead(() => ({ title: t('navigation.courses') }));
 
 const { tocGroups } = useCourseCatalog();
 const {
+  coursesHeading,
   showBackToTop,
   scrollToTop,
   tocShown,
