@@ -27,7 +27,65 @@ export default defineNuxtConfig({
       },
     ],
   },
-  modules: ['motion-v/nuxt', 'nuxt-toast', '@nuxtjs/i18n'],
+  modules: ['motion-v/nuxt', 'nuxt-toast', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
+  pwa: {
+    registerType: 'autoUpdate',
+    manifest: {
+      name: "Alex John'Blog",
+      short_name: 'Alex Blog',
+      description:
+        'Full Stack Developer, Content Creator - blog and free courses.',
+      lang: 'en',
+      display: 'standalone',
+      start_url: '/',
+      theme_color: '#ffffff',
+      background_color: '#ffffff',
+      icons: [
+        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        {
+          src: '/pwa-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any',
+        },
+        {
+          src: '/maskable-icon-512x512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
+        },
+      ],
+    },
+    generateSW: {
+      cleanupOutdatedCaches: true,
+      // Nuxt appends **/_payload.json to globPatterns, but this SSR site has no
+      // prerendered payloads, so the pattern matches nothing. Warn instead of
+      // failing the build.
+      globStrict: false,
+      // SSR pages are not precachable; cache them at runtime instead.
+      navigateFallback: null,
+      runtimeCaching: [
+        {
+          urlPattern: ({ request }) => request.mode === 'navigate',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'pages',
+            networkTimeoutSeconds: 3,
+            expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 },
+          },
+        },
+        {
+          urlPattern: ({ request }) => request.destination === 'image',
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'images',
+            expiration: { maxEntries: 100, maxAgeSeconds: 30 * 24 * 60 * 60 },
+          },
+        },
+      ],
+    },
+    devOptions: { enabled: false },
+  },
   i18n: {
     // Keep existing English URLs and serve Chinese pages under /zh.
     defaultLocale: 'en',

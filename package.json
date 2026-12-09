@@ -36,6 +36,7 @@
     "@iconify-json/mdi": "^1.2.3",
     "@nuxt/test-utils": "4.4.0",
     "@nuxtjs/i18n": "^10.8.0",
+    "@vite-pwa/nuxt": "2.0.5",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
