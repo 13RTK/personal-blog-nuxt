@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Offline | Alex John's Blog</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 12vh 1.5rem 2rem;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+      }
+
+      main {
+        max-width: 32rem;
+        margin-inline: auto;
+      }
+
+      h1 {
+        line-height: 1.2;
+      }
+
+      button {
+        padding: 0.6rem 1rem;
+        border: 1px solid ButtonText;
+        border-radius: 0.6rem;
+        font: inherit;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You’re offline</h1>
+      <p>Reconnect to load this page.</p>
+      <p lang="zh-CN">当前处于离线状态，请连接网络后重试。</p>
+      <button type="button" onclick="location.reload()">
+        Try again / <span lang="zh-CN">重试</span>
+      </button>
+    </main>
+  </body>
+</html>

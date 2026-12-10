@@ -1,5 +1,6 @@
 <template>
   <div class="flex min-h-dvh w-full flex-col bg-white dark:bg-gray-800">
+    <NuxtPwaManifest />
     <!-- TODO: Refactor Navbar -->
     <nav
       data-navbar

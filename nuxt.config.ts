@@ -30,6 +30,8 @@ export default defineNuxtConfig({
   modules: ['motion-v/nuxt', 'nuxt-toast', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
   pwa: {
     registerType: 'autoUpdate',
+    // Include the site's Cloudflare clearance cookie in the manifest request.
+    useCredentials: true,
     manifest: {
       name: "Alex John'Blog",
       short_name: 'Alex Blog',
@@ -58,6 +60,12 @@ export default defineNuxtConfig({
     },
     generateSW: {
       cleanupOutdatedCaches: true,
+      globPatterns: [
+        '**/*.{js,css,html}',
+        'offline.htm',
+        'pwa-*.png',
+        'maskable-icon-512x512.png',
+      ],
       // Nuxt appends **/_payload.json to globPatterns, but this SSR site has no
       // prerendered payloads, so the pattern matches nothing. Warn instead of
       // failing the build.
@@ -72,6 +80,7 @@ export default defineNuxtConfig({
             cacheName: 'pages',
             networkTimeoutSeconds: 3,
             expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 },
+            precacheFallback: { fallbackURL: '/offline.htm' },
           },
         },
         {
